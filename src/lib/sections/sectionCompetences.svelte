@@ -12,15 +12,17 @@
   const groupedSkills = Object.entries(skillsByCategory)
 </script>
 
-<section id="competences" class="content-section section-shell" aria-labelledby="skills-title">
+<section id="competences" class="content-section section-shell" aria-labelledby="skills-title" tabindex="-1">
   <SectionHeader id="skills-title" title="Compétences techniques" />
-  <div class="skills-grid">
+  <div class="skills-list">
     {#each groupedSkills as [category, categorySkills] (category)}
       <article class="skill-group">
         <h3>{category}</h3>
         <ul class="skill-list">
-          {#each categorySkills as skill (skill.name)}
-            <li>{skill.name}</li>
+          {#each categorySkills as skill, index (skill.name)}
+            <li>
+              {skill.name}{#if index < categorySkills.length - 1}<span aria-hidden="true">|</span>{/if}
+            </li>
           {/each}
         </ul>
       </article>

@@ -1,12 +1,15 @@
 import type { Profile } from '../types/models'
 
+export const btsProgram = 'BTS SIO | option SLAM'
+export const btsProjectsUrl = 'https://bts.paulmuller.dev/'
+
 export const profile: Profile = {
   name: 'Paul Muller',
   currentEducation: 'BTS Services Informatiques aux Organisations',
-  option: 'Option SLAM - Solutions Logicielles et Applications Métiers',
-  period: '2025 - 2027',
+  option: 'Option SLAM | Solutions logicielles et applications métiers',
+  period: '2025 → 2027',
   introduction:
-    'Étudiant en BTS SIO option SLAM, je développe des applications web et logicielles dans le cadre de ma formation et de projets personnels.',
+    'Je développe des applications web et logicielles dans le cadre de ma formation et de projets personnels.',
   about: [
     'Étudiant français en informatique, je progresse principalement par la réalisation de projets concrets.',
     'Mes activités portent sur le développement web et logiciel, l’automatisation, l’écosystème Minecraft et des contributions open source.',

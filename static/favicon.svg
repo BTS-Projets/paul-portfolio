@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PM">
-  <rect width="64" height="64" rx="12" fill="#0969da"/>
-  <path d="M15 45V18h12.5c6.7 0 10.8 3.6 10.8 9.4 0 6-4.2 9.6-11.2 9.6H22v8h-7Zm7-14h4.7c3 0 4.6-1.2 4.6-3.6 0-2.3-1.6-3.5-4.6-3.5H22V31Zm18 14V18h6.5l5.8 10.9L58 18h6v27h-6.7V30.5l-5 9h-.3l-5.1-9V45H40Z" fill="#fff" transform="translate(-4)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="&lt;PM/&gt; coiffé d’une toque de diplômé">
+  <rect width="64" height="64" rx="10" fill="#075bc3"/>
+  <path fill="#fff" d="M12 16 32 7l20 9-20 9z"/>
+  <path fill="#c7ddf8" d="M21 22.5 32 27.5l11-5V26c-6 4-16 4-22 0z"/>
+  <path fill="none" stroke="#c7ddf8" stroke-width="3.5" d="M50 17v10M10 38l-6 6 6 6m37.5 3 4-18m3 3 6 6-6 6"/>
+  <path fill="#fff" fill-rule="evenodd" d="M13 55V33h8.5a6.5 6.5 0 0 1 0 13H18v9Zm5-18v5h3a2.5 2.5 0 0 0 0-5Zm11.5 18V33h4l3.75 7L41 33h4v22h-4V42l-3.75 6-3.75-6v13z"/>
 </svg>
