@@ -82,6 +82,8 @@ Le domaine `paulmuller.dev` reste déclaré dans `static/CNAME`. Le site est ent
 
 La page d’accueil publie ses métadonnées de partage et ses données structurées. `static/llms.txt` indique où trouver les ressources publiques. La version `/index.md` reprend les données du profil et des expériences au moment du build.
 
+Discord lit l’aperçu à composants dans le HTML statique de l’accueil. Les balises Open Graph fournissent l’aperçu classique. Après un changement de logo, `node scripts/export-social.mjs` régénère les deux images de partage. L’[Embed Debugger de Discord](https://discord.com/developers/embeds) peut vérifier le rendu en ligne après le déploiement.
+
 ## Confidentialité
 
 Aucune note brute, capture interne, ticket, code, lien privé, procédure ou donnée d’infrastructure issue d’un stage ne doit être commitée. Seuls les documents explicitement préparés pour une publication publique peuvent être placés dans `static/`.

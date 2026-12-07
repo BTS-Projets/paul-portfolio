@@ -75,6 +75,16 @@ try {
     path: fileURLToPath(new URL('../static/portfolio-social.png', import.meta.url)),
     type: 'png',
   })
+
+  await page.setViewportSize({ width: 192, height: 192 })
+  await page.setContent(`<!doctype html>
+    <style>body { margin: 0 } svg { display: block; width: 100%; height: auto }</style>
+    ${favicon}`)
+  await page.screenshot({
+    path: fileURLToPath(new URL('../static/discord-mark.png', import.meta.url)),
+    type: 'png',
+    omitBackground: true,
+  })
 } finally {
   await browser.close()
 }

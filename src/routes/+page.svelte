@@ -1,7 +1,8 @@
 <script lang="ts">
   import Footer from '#lib/components/footer.svelte'
   import Sidebar from '#lib/components/sidebar.svelte'
-  import { profile } from '#lib/data/profil.js'
+  import { btsProgram, btsProjectsUrl, profile } from '#lib/data/profil.js'
+  import { watchConfig } from '#lib/data/veille.js'
   import SectionAccueil from '#lib/sections/sectionAccueil.svelte'
   import SectionAPropos from '#lib/sections/sectionAPropos.svelte'
   import SectionCompetences from '#lib/sections/sectionCompetences.svelte'
@@ -13,9 +14,52 @@
 
   const title = `${profile.name} - Portfolio | BTS SIO SLAM`
   const description =
-    'Portfolio professionnel de Paul Muller, étudiant en BTS SIO option SLAM : développement web et logiciel, parcours, expérience et tableau de synthèse E5.'
+    'Portfolio professionnel de Paul Muller, étudiant en BTS SIO option SLAM. Réalisations, compétences, tableau de synthèse E5 et veille sur l’IA dans la santé.'
+  const accentColor = '#075bc3'
   const image = new URL('portfolio-social.png', profile.website).href
-  const imageAlt = 'Paul Muller, BTS SIO | option SLAM. Développement web et logiciel. paulmuller.dev'
+  const imageAlt = `${profile.name}, ${btsProgram}. Développement web et logiciel. paulmuller.dev`
+
+  const discordEmbed = {
+    component: {
+      type: 17,
+      accent_color: Number.parseInt(accentColor.slice(1), 16),
+      components: [
+        {
+          type: 9,
+          components: [
+            {
+              type: 10,
+              content: `# [${profile.name}](${profile.website})\n**${btsProgram}**\n${profile.introduction}`,
+            },
+          ],
+          accessory: {
+            type: 11,
+            media: { url: new URL('discord-mark.png', profile.website).href },
+            description: 'Monogramme <PM/> avec une toque de diplômé',
+          },
+        },
+        { type: 14, spacing: 1 },
+        {
+          type: 1,
+          components: [
+            { type: 2, style: 5, label: 'Réalisations', url: btsProjectsUrl },
+            { type: 2, style: 5, label: 'Compétences', url: new URL('#competences', profile.website).href },
+            {
+              type: 2,
+              style: 5,
+              label: 'Tableau E5',
+              url: new URL('#tableau-synthese', profile.website).href,
+            },
+          ],
+        },
+        {
+          type: 10,
+          content: `-# Veille | [${watchConfig.topic ?? 'Veille technologique'}](${new URL('#veille', profile.website)})`,
+        },
+      ],
+    },
+  }
+
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
@@ -34,12 +78,19 @@
         .map(({ url }) => url),
     },
   }
-  const jsonLd = `<script type="application/ld+json">${JSON.stringify(structuredData).replaceAll('<', '\\u003c')}</${'script'}>`
+  function serializeScriptData(data: object): string {
+    return JSON.stringify(data).replaceAll('<', '\\u003c')
+  }
+
+  const jsonLd = `<script type="application/ld+json">${serializeScriptData(structuredData)}</${'script'}>`
+  const discordEmbedScript = `<script id="discord:component-embed" type="application/json">${serializeScriptData(discordEmbed)}</${'script'}>`
 </script>
 
 <svelte:head>
   <title>{title}</title>
   <meta name="description" content={description} />
+  <meta name="theme-color" content={accentColor} />
+  <meta property="og:site_name" content="Carnet de développement" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
@@ -56,8 +107,10 @@
   <link rel="canonical" href={profile.website} />
   <link rel="describedby" href={new URL('llms.txt', profile.website).href} />
   <link rel="alternate" type="text/markdown" href={new URL('index.md', profile.website).href} />
-  <!-- eslint-disable-next-line svelte/no-at-html-tags -- JSON-LD uses a fixed script wrapper and escapes all less-than characters in the JSON. -->
+  <!-- eslint-disable svelte/no-at-html-tags -- Both data scripts have fixed wrappers and escape all less-than characters in the JSON. -->
   {@html jsonLd}
+  {@html discordEmbedScript}
+  <!-- eslint-enable svelte/no-at-html-tags -->
 </svelte:head>
 
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>

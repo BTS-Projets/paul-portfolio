@@ -1,19 +1,19 @@
 <script lang="ts">
   import { asset } from '$app/paths'
   import Icon from '#lib/components/icon.svelte'
-  import { profile } from '#lib/data/profil.js'
+  import { btsProgram, btsProjectsUrl, profile } from '#lib/data/profil.js'
 </script>
 
 <section id="accueil" class="hero section-shell" aria-labelledby="hero-title" tabindex="-1">
   <div class="hero-content">
     <p class="hero-period">Portfolio BTS | {profile.period}</p>
     <h1 id="hero-title">{profile.name}</h1>
-    <p class="hero-role">BTS SIO | option SLAM</p>
+    <p class="hero-role">{btsProgram}</p>
     <p class="hero-lead">{profile.introduction}</p>
     <div class="action-row">
       <a
         class="button button-primary"
-        href="https://bts.paulmuller.dev/"
+        href={btsProjectsUrl}
         target="_blank"
         rel="external noopener noreferrer"
       >
