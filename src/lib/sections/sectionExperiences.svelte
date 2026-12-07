@@ -14,7 +14,7 @@
   <SectionHeader id="experience-title" title="Expériences" />
   <div class="experience-list">
     {#each experiences as experience (experience.id)}
-      <article class="experience-card">
+      <article class="experience-card" data-scroll-reveal>
         <header class="experience-header">
           <h3>{experience.title}</h3>
           <p class="experience-organization">

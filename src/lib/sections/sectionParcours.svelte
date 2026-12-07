@@ -10,7 +10,7 @@
     {#each education as item (item.id)}
       <li class="timeline-item">
         <div class="timeline-period">{item.period}</div>
-        <div class="timeline-details">
+        <div class="timeline-details" data-scroll-reveal>
           <h3>{item.title}</h3>
           {#if item.institution}<p class="meta-line">{item.institution}</p>{/if}
           {#if item.description}<p>{item.description}</p>{/if}

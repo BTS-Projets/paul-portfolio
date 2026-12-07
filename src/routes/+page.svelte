@@ -11,6 +11,7 @@
   import SectionParcours from '#lib/sections/sectionParcours.svelte'
   import SectionTableauSynthese from '#lib/sections/sectionTableauSynthese.svelte'
   import SectionVeille from '#lib/sections/sectionVeille.svelte'
+  import { onMount } from 'svelte'
 
   const title = `${profile.name} - Portfolio | BTS SIO SLAM`
   const description =
@@ -35,7 +36,7 @@
           accessory: {
             type: 11,
             media: { url: new URL('discord-mark.png', profile.website).href },
-            description: 'Monogramme <PM/> avec une toque de diplômé',
+            description: 'Logo du portfolio de Paul Muller <PM/> | Étudiant en BTS SIO option SLAM',
           },
         },
         { type: 14, spacing: 1 },
@@ -84,6 +85,48 @@
 
   const jsonLd = `<script type="application/ld+json">${serializeScriptData(structuredData)}</${'script'}>`
   const discordEmbedScript = `<script id="discord:component-embed" type="application/json">${serializeScriptData(discordEmbed)}</${'script'}>`
+
+  let main: HTMLElement
+
+  onMount(() => {
+    const content = main
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue
+          observer.unobserve(target)
+          target.classList.remove('scroll-reveal-pending')
+          if (!motion.matches || target.closest('section')?.matches(':focus-visible')) continue
+          if (!target.matches(':focus-within')) target.classList.add('scroll-revealing')
+        }
+      },
+      { rootMargin: '0px 0px -40px' },
+    )
+
+    function finishReveal(event: AnimationEvent): void {
+      if (event.animationName === 'scroll-reveal' && event.target instanceof Element) {
+        event.target.classList.remove('scroll-revealing')
+      }
+    }
+
+    content.addEventListener('animationend', finishReveal)
+    content.addEventListener('animationcancel', finishReveal)
+
+    for (const block of content.querySelectorAll('[data-scroll-reveal]')) {
+      const { top, bottom } = block.getBoundingClientRect()
+      if (top >= window.innerHeight || bottom <= 0) {
+        block.classList.add('scroll-reveal-pending')
+        observer.observe(block)
+      }
+    }
+
+    return () => {
+      observer.disconnect()
+      content.removeEventListener('animationend', finishReveal)
+      content.removeEventListener('animationcancel', finishReveal)
+    }
+  })
 </script>
 
 <svelte:head>
@@ -116,7 +159,7 @@
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>
 <Sidebar />
 <div class="page-shell">
-  <main id="contenu" tabindex="-1">
+  <main id="contenu" tabindex="-1" bind:this={main}>
     <SectionAccueil />
     <SectionAPropos />
     <SectionParcours />

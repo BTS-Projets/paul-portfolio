@@ -16,7 +16,7 @@
   <SectionHeader id="skills-title" title="Compétences techniques" />
   <div class="skills-list">
     {#each groupedSkills as [category, categorySkills] (category)}
-      <article class="skill-group">
+      <article class="skill-group" data-scroll-reveal>
         <h3>{category}</h3>
         <ul class="skill-list">
           {#each categorySkills as skill, index (skill.name)}

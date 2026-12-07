@@ -10,7 +10,7 @@
   <SectionHeader id="watch-title" title="Veille technologique" />
 
   {#if watchConfig.topic}
-    <div class="watch-overview">
+    <div class="watch-overview" data-scroll-reveal>
       <article class="watch-topic">
         <h3>{watchConfig.topic}</h3>
         {#if watchConfig.question}
@@ -43,7 +43,7 @@
       <h3>Outils de collecte</h3>
       <ul class="watch-tool-list">
         {#each watchConfig.tools as tool (tool.name)}
-          <li class="watch-tool">
+          <li class="watch-tool" data-scroll-reveal>
             <a class="text-link" href={tool.url} target="_blank" rel="external noopener noreferrer">
               {tool.name}
               <Icon name="external" />
@@ -71,7 +71,7 @@
         {#each watchEntries as entry (entry.id)}
           <li>
             <time datetime={entry.date}>{dateFormat.format(new Date(entry.date))}</time>
-            <article>
+            <article data-scroll-reveal>
               <h4>{entry.title}</h4>
               <p class="section-meta">{entry.category} | Repéré via {entry.collectedWith}</p>
               <p>{entry.summary}</p>
@@ -91,7 +91,7 @@
   {/if}
 
   {#if watchConfig.synthesis}
-    <div class="watch-synthesis">
+    <div class="watch-synthesis" data-scroll-reveal>
       <h3>Synthèse</h3>
       <p>{watchConfig.synthesis}</p>
     </div>
