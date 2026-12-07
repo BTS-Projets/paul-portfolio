@@ -35,6 +35,12 @@ test('charge le portfolio et permet la navigation depuis la sidebar', async ({ p
   const projectsLink = sidebar.getByRole('link', { name: /Réalisations BTS/ })
   await expect(projectsLink).toHaveAttribute('href', 'https://bts.paulmuller.dev/')
   await expect(projectsLink).toHaveAttribute('target', '_blank')
+
+  await page.goto('/#contact')
+  await expect(sidebar.getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute(
+    'aria-current',
+    'location',
+  )
   expectNoBrowserErrors()
 })
 
@@ -118,5 +124,6 @@ test('gère le menu mobile et la navigation critique au clavier', async ({ page 
   await page.keyboard.press('Enter')
   await expect(drawer).not.toBeVisible()
   await expect(page).toHaveURL(/#parcours$/)
+  await expect(page.getByRole('region', { name: 'Parcours', exact: true })).toBeFocused()
   expectNoBrowserErrors()
 })
