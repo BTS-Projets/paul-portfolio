@@ -66,7 +66,7 @@
 
   {#if watchEntries.length}
     <div class="watch-entries">
-      <h3>Articles retenus</h3>
+      <h3>{watchEntries.length === 1 ? 'Article retenu' : 'Articles retenus'} ({watchEntries.length})</h3>
       <ol class="watch-timeline">
         {#each watchEntries as entry (entry.id)}
           <li>
