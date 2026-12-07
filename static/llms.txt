@@ -1,0 +1,13 @@
+# Portfolio de Paul Muller
+
+> Portfolio professionnel de Paul Muller, étudiant français en BTS Services informatiques aux organisations (SIO), option Solutions logicielles et applications métiers (SLAM), pour la période 2025–2027.
+
+## Portfolio
+
+- [Portfolio en Markdown](https://paulmuller.dev/index.md): profil, formation, expérience et liens publics.
+- [Portfolio officiel](https://paulmuller.dev/): parcours, compétences et ressources de soutenance.
+
+## Réalisations et documents
+
+- [Réalisations BTS](https://bts.paulmuller.dev/): site distinct dédié aux projets de formation.
+- [Tableau de synthèse E5](https://paulmuller.dev/documents/tableau-synthese-e5.pdf): document officiel au format PDF.

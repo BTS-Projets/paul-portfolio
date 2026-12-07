@@ -54,6 +54,35 @@ test('expose le tableau de synthèse officiel avec ses actions', async ({ page }
   await expect(downloadLink).toHaveAttribute('download', 'tableau-synthese-e5.pdf')
 })
 
+test('sert les métadonnées et les ressources SEO sans JavaScript', async ({ baseURL, browser, request }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false })
+  await page.goto('/')
+
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://paulmuller.dev/')
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://paulmuller.dev/portfolio-social.png',
+  )
+  const structuredData = JSON.parse(
+    (await page.locator('script[type="application/ld+json"]').textContent()) ?? '',
+  )
+  expect(structuredData).toMatchObject({
+    '@type': 'ProfilePage',
+    mainEntity: { '@type': 'Person', name: 'Paul Muller' },
+  })
+
+  const llms = await request.get('/llms.txt')
+  expect(llms.ok()).toBe(true)
+  expect(await llms.text()).toContain('https://paulmuller.dev/index.md')
+  const markdown = await request.get('/index.md')
+  expect(markdown.ok()).toBe(true)
+  expect(await markdown.text()).toMatch(/^# Paul Muller/)
+  const image = await request.get('/portfolio-social.png')
+  expect(image.ok()).toBe(true)
+  expect(image.headers()['content-type']).toContain('image/png')
+  await page.close()
+})
+
 test('gère le menu mobile et la navigation critique au clavier', async ({ page }) => {
   const expectNoBrowserErrors = monitorBrowserErrors(page)
   await page.setViewportSize({ width: 390, height: 844 })

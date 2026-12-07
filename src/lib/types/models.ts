@@ -1,3 +1,5 @@
+import type { Path } from '$app/types'
+
 export interface Experience {
   id: string
   organization: string
@@ -9,7 +11,7 @@ export interface Experience {
   summary: string
   focusAreas: string[]
   technologies: string[]
-  detailPath?: `/experiences/${string}`
+  detailPath?: Extract<Path, `/experiences/${string}`>
   confidentialityNote?: string
 }
 
