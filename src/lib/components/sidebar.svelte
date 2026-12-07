@@ -147,6 +147,7 @@
   id="mobile-navigation"
   bind:this={drawer}
   class="mobile-drawer"
+  closedby="any"
   aria-labelledby="mobile-menu-title"
   onclose={handleDrawerClose}
 >
