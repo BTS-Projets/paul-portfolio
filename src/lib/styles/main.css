@@ -383,6 +383,7 @@ p {
 
 .timeline,
 .skill-list,
+.watch-tool-list,
 .watch-timeline {
   margin: 0;
   padding: 0;
@@ -390,6 +391,7 @@ p {
 }
 
 .skill-group,
+.watch-tool,
 .watch-timeline > li {
   display: grid;
   grid-template-columns: var(--label-column) minmax(0, 1fr);
@@ -400,6 +402,7 @@ p {
 }
 
 .skill-group:last-child,
+.watch-tool:last-child,
 .watch-timeline > li:last-child {
   border-bottom: 1px solid var(--rule);
 }
@@ -518,14 +521,31 @@ p {
   margin-top: 16px;
 }
 
-.watch-topic h3 + p,
+.watch-topic > * + *,
+.watch-synthesis h3 + p,
 .watch-timeline article > * + * {
   margin-top: 8px;
 }
 
 .watch-method,
-.watch-timeline {
+.watch-tools,
+.watch-entries,
+.watch-synthesis {
   margin-top: 24px;
+}
+
+.watch-tool-list,
+.watch-timeline {
+  margin-top: 16px;
+}
+
+.watch-tool .text-link {
+  min-height: 0;
+  justify-self: start;
+}
+
+.watch-tool-details > div + div {
+  margin-top: 8px;
 }
 
 .watch-method > div {
@@ -540,13 +560,21 @@ p {
   border-bottom: 1px solid var(--rule);
 }
 
-.watch-method dt {
+.watch-method dt,
+.watch-tool-details dt {
   font-weight: 600;
 }
 
 .watch-method dd,
+.watch-tool-details dd,
+.watch-synthesis p,
+.watch-timeline article > p:not(.section-meta),
 .empty-inline {
   color: var(--secondary);
+}
+
+.watch-timeline h4 {
+  font-size: 1.25rem;
 }
 
 /* Tableau de synthèse */
@@ -787,6 +815,7 @@ p {
   .skill-group,
   .experience-details,
   .watch-method > div,
+  .watch-tool,
   .watch-timeline > li {
     grid-template-columns: 1fr;
     gap: 8px;
