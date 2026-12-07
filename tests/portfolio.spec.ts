@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 
+// Le canal Chromium utilise le navigateur complet et son lecteur PDF intégré.
+test.use({ channel: 'chromium' })
+
 function monitorBrowserErrors(page: Page): () => void {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
@@ -58,6 +61,33 @@ test('expose le tableau de synthèse officiel avec ses actions', async ({ page }
   const downloadLink = page.getByRole('link', { name: 'Télécharger le PDF' })
   await expect(downloadLink).toHaveAttribute('href', '/documents/tableau-synthese-e5.pdf')
   await expect(downloadLink).toHaveAttribute('download', 'tableau-synthese-e5.pdf')
+})
+
+test('diffère le chargement du PDF et signale une attente', async ({ page }) => {
+  let releasePdf!: () => void
+  const pendingPdf = new Promise<void>((resolve) => {
+    releasePdf = resolve
+  })
+
+  await page.route('**/documents/tableau-synthese-e5.pdf', async (route) => {
+    await pendingPdf
+    await route.continue()
+  })
+
+  try {
+    await page.goto('/')
+    await expect(page.locator('.pdf-viewer object')).toHaveCount(0)
+
+    await page.locator('#accueil').getByRole('link', { name: 'Tableau de synthèse', exact: true }).click()
+    const status = page.locator('#tableau-synthese').getByRole('status')
+    await expect(status).toHaveText('Chargement de l’aperçu PDF')
+    await expect(page.getByRole('link', { name: 'Télécharger le PDF' })).toBeVisible()
+
+    releasePdf()
+    await expect(status).toBeEmpty()
+  } finally {
+    releasePdf()
+  }
 })
 
 test('sert les métadonnées et les ressources SEO sans JavaScript', async ({ baseURL, browser, request }) => {
