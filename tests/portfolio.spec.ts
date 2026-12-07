@@ -63,6 +63,26 @@ test('expose le tableau de synthèse officiel avec ses actions', async ({ page }
   await expect(downloadLink).toHaveAttribute('download', 'tableau-synthese-e5.pdf')
 })
 
+test('affiche brièvement le loader sur un chargement rapide', async ({ page }) => {
+  await page.addInitScript(() => {
+    function observeLoader(): void {
+      const loader = document.querySelector('.page-loading')
+      if (loader && Number(getComputedStyle(loader).opacity) > 0) {
+        document.documentElement.dataset.loaderRendered = 'true'
+      } else {
+        requestAnimationFrame(observeLoader)
+      }
+    }
+
+    requestAnimationFrame(observeLoader)
+  })
+
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('data-loader-rendered', 'true')
+  await expect(page.locator('html')).toHaveAttribute('data-page-loading', 'complete')
+  await expect(page.locator('.page-loading')).toHaveCSS('opacity', '0')
+})
+
 test('diffère le chargement du PDF et signale une attente', async ({ page }) => {
   let releasePdf!: () => void
   const pendingPdf = new Promise<void>((resolve) => {
