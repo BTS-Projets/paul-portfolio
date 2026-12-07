@@ -5,7 +5,7 @@
 
 <section id="a-propos" class="content-section section-shell" aria-labelledby="about-title" tabindex="-1">
   <SectionHeader id="about-title" title="À propos" />
-  <div class="about-copy">
+  <div class="about-copy" data-scroll-reveal>
     {#each profile.about as paragraph (paragraph)}
       <p>{paragraph}</p>
     {/each}

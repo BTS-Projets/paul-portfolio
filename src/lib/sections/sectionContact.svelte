@@ -6,7 +6,7 @@
 
 <section id="contact" class="content-section section-shell" aria-labelledby="contact-title" tabindex="-1">
   <SectionHeader id="contact-title" title="Contact" />
-  <div class="contact-links">
+  <div class="contact-links" data-scroll-reveal>
     {#if profile.email}
       <a class="button button-primary" href={`mailto:${profile.email}`} rel="external">{profile.email}</a>
     {/if}
