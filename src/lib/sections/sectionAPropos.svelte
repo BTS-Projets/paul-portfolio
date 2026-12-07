@@ -3,7 +3,7 @@
   import { profile } from '#lib/data/profil.js'
 </script>
 
-<section id="a-propos" class="content-section section-shell" aria-labelledby="about-title">
+<section id="a-propos" class="content-section section-shell" aria-labelledby="about-title" tabindex="-1">
   <SectionHeader id="about-title" title="À propos" />
   <div class="about-copy">
     {#each profile.about as paragraph (paragraph)}

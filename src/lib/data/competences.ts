@@ -1,19 +1,30 @@
 import type { Skill } from '../types/models'
 
 export const skills: Skill[] = [
-  ...['Java', 'JavaScript', 'TypeScript', 'Python', 'PHP', 'HTML', 'CSS', 'Vue', 'React', 'Svelte'].map(
-    (name) => ({
-      name,
-      category: 'Développement',
-    }),
-  ),
+  ...[
+    'Java',
+    'JavaScript',
+    'TypeScript',
+    'Python',
+    'PHP',
+    'Symfony',
+    'Laravel',
+    'HTML',
+    'CSS',
+    'Vue',
+    'React',
+    'Svelte',
+  ].map((name) => ({
+    name,
+    category: 'Développement',
+  })),
   ...['SQL', 'MySQL', 'MariaDB', 'SQLite', 'SQLAlchemy'].map((name) => ({
     name,
     category: 'Données',
   })),
-  ...['Git', 'GitHub', 'GitLab', 'GitHub Actions'].map((name) => ({
+  ...['Git et GitHub', 'GitLab', 'GitHub Actions'].map((name) => ({
     name,
-    category: 'Versioning et automatisation',
+    category: 'Gestion de versions et automatisation',
   })),
   ...[
     'Maven',

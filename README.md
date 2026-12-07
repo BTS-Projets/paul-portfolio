@@ -56,9 +56,13 @@ Le modèle `Experience` accepte un `detailPath` facultatif parmi les chemins `/e
 
 Ajouter un objet conforme à `Experience` dans `src/lib/data/experiences.ts`. La page d’accueil reste synthétique : contexte, résumé, domaines et technologies. Renseigner `detailPath` uniquement lorsqu’une route détaillée existe réellement.
 
-### Ajouter une entrée de veille
+### Collecter et sélectionner les articles de veille
 
-Définir le sujet et l’objectif dans `src/lib/data/veille.ts`, puis ajouter un objet `WatchEntry` avec une vraie date, une source nommée et une URL vérifiable.
+`npm run veille:collecter` interroge le flux RSS **Cancer Currents** du National Cancer Institute et l’API **Europe PMC**. Il affiche les titres, les dates disponibles et les liens, classés par source et thème.
+
+Le workflow [Collecter les articles de veille](.github/workflows/collect-watch.yml) prévoit la même collecte le lundi à 7 h 17, heure de Paris, dès que le fichier est sur la branche par défaut. Le résultat apparaît dans le résumé du workflow, qui accepte aussi un lancement manuel.
+
+Après lecture des résultats, ajouter les articles retenus dans `src/lib/data/veille.ts` avec leur date, leur source, l’outil de collecte, une synthèse et une limite. Le build du portfolio utilise cette sélection vérifiée.
 
 ### Publier le tableau de synthèse E5
 
@@ -77,6 +81,8 @@ Le workflow `.github/workflows/deploy-pages.yml` installe les dépendances, exé
 Le domaine `paulmuller.dev` reste déclaré dans `static/CNAME`. Le site est entièrement prérendu et les chemins d’assets restent compatibles avec GitHub Pages.
 
 La page d’accueil publie ses métadonnées de partage et ses données structurées. `static/llms.txt` indique où trouver les ressources publiques. La version `/index.md` reprend les données du profil et des expériences au moment du build.
+
+Discord lit l’aperçu à composants dans le HTML statique de l’accueil. Les balises Open Graph fournissent l’aperçu classique. Après un changement de logo, `node scripts/export-social.mjs` régénère les deux images de partage. L’[Embed Debugger de Discord](https://discord.com/developers/embeds) peut vérifier le rendu en ligne après le déploiement.
 
 ## Confidentialité
 

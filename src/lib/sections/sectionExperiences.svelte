@@ -5,42 +5,51 @@
   import { experiences } from '#lib/data/experiences.js'
 </script>
 
-<section id="experience" class="content-section section-shell" aria-labelledby="experience-title">
+<section
+  id="experience"
+  class="content-section section-shell"
+  aria-labelledby="experience-title"
+  tabindex="-1"
+>
   <SectionHeader id="experience-title" title="Expériences" />
   <div class="experience-list">
     {#each experiences as experience (experience.id)}
       <article class="experience-card">
         <header class="experience-header">
-          <div>
-            <p class="eyebrow">{experience.period}{experience.duration ? ` · ${experience.duration}` : ''}</p>
-            <h3>{experience.title}</h3>
-            <p class="experience-organization">
-              {experience.organization}{experience.location ? ` · ${experience.location}` : ''}
-            </p>
-          </div>
+          <h3>{experience.title}</h3>
+          <p class="experience-organization">
+            {experience.organization}{experience.location ? ` | ${experience.location}` : ''}
+          </p>
+          <p class="section-meta">
+            {experience.period}{experience.duration ? ` | ${experience.duration}` : ''}
+          </p>
         </header>
         {#if experience.context}<p class="experience-context">{experience.context}</p>{/if}
         <p class="experience-summary">{experience.summary}</p>
         <div class="experience-details">
-          <ul class="focus-list" aria-label="Domaines abordés">
-            {#each experience.focusAreas as focus (focus)}
-              <li>{focus}</li>
-            {/each}
-          </ul>
           <div>
-            <p class="detail-label">Technologies et domaines</p>
-            <ul class="tag-list">
-              {#each experience.technologies as technology (technology)}
-                <li>{technology}</li>
+            <h4>Domaines abordés</h4>
+            <ul class="focus-list">
+              {#each experience.focusAreas as focus (focus)}
+                <li>{focus}</li>
+              {/each}
+            </ul>
+          </div>
+          <div>
+            <h4>Technologies et outils</h4>
+            <ul class="skill-list">
+              {#each experience.technologies as technology, index (technology)}
+                <li>
+                  {technology}{#if index < experience.technologies.length - 1}<span aria-hidden="true">|</span
+                    >{/if}
+                </li>
               {/each}
             </ul>
           </div>
         </div>
         {#if experience.detailPath}
           <footer class="experience-footer">
-            <a class="text-link" href={resolve<Path>(experience.detailPath)}
-              >Voir l’expérience <span aria-hidden="true">→</span></a
-            >
+            <a class="text-link" href={resolve<Path>(experience.detailPath)}>Voir l’expérience</a>
           </footer>
         {/if}
       </article>
