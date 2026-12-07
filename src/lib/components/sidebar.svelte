@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { asset } from '$app/paths'
+  import Icon from '#lib/components/icon.svelte'
+  import { profile } from '#lib/data/profil.js'
   import { onMount } from 'svelte'
 
   const navigation = [
@@ -17,6 +20,7 @@
   ] as const
 
   let activeSection = $state('accueil')
+  let footerVisible = $state(false)
   let menuOpen = $state(false)
   let drawer: HTMLDialogElement
   let menuButton: HTMLButtonElement
@@ -26,6 +30,7 @@
   }
 
   function openMenu(): void {
+    menuButton.focus()
     drawer.showModal()
     menuOpen = true
     drawer.querySelector<HTMLAnchorElement>('nav a')?.focus()
@@ -36,8 +41,7 @@
   }
 
   function handleDrawerClose(): void {
-    menuOpen = false
-    menuButton.focus()
+    menuOpen = drawer.open
   }
 
   function followMobileLink(sectionId: string): void {
@@ -63,6 +67,17 @@
       if (section) observer.observe(section)
     }
 
+    // At the bottom of the page, Contact can remain below the reading line.
+    const footerThreshold = 0.98
+    const footerObserver = new IntersectionObserver(
+      (entries) => {
+        footerVisible = (entries.at(-1)?.intersectionRatio ?? 0) >= footerThreshold
+      },
+      { threshold: footerThreshold },
+    )
+    const footer = document.querySelector('.site-footer')
+    if (footer) footerObserver.observe(footer)
+
     const desktopQuery = window.matchMedia('(min-width: 1025px)')
     const handleDesktopChange = (): void => {
       if (desktopQuery.matches) closeMenu()
@@ -71,6 +86,7 @@
 
     return () => {
       observer.disconnect()
+      footerObserver.disconnect()
       desktopQuery.removeEventListener('change', handleDesktopChange)
     }
   })
@@ -79,11 +95,8 @@
 {#snippet identity()}
   <!-- eslint-disable svelte/no-navigation-without-resolve -- This is an in-page hash, not a routed pathname. -->
   <a class="site-identity" href="#accueil" aria-label="Accueil du portfolio de Paul Muller">
-    <span class="identity-mark" aria-hidden="true">PM</span>
-    <span>
-      <strong>Paul Muller</strong>
-      <small>BTS SIO · SLAM</small>
-    </span>
+    <img class="identity-mark" src={asset('favicon.svg')} alt="" width="40" height="40" />
+    <strong>{profile.name}</strong>
   </a>
   <!-- eslint-enable svelte/no-navigation-without-resolve -->
 {/snippet}
@@ -94,10 +107,9 @@
     {#each navigation as item (item.id)}
       <a
         href={item.href}
-        aria-current={activeSection === item.id ? 'location' : undefined}
+        aria-current={(footerVisible ? 'contact' : activeSection) === item.id ? 'location' : undefined}
         onclick={() => (mobile ? followMobileLink(item.id) : setActiveSection(item.id))}
       >
-        <span class="nav-marker" aria-hidden="true"></span>
         {item.label}
       </a>
     {/each}
@@ -109,13 +121,9 @@
   <div class="sidebar-identity">{@render identity()}</div>
   {@render navigationLinks()}
   <div class="sidebar-projects">
-    <p>Projets et réalisations</p>
     <a href="https://bts.paulmuller.dev/" target="_blank" rel="external noopener noreferrer">
-      Réalisations BTS <span aria-hidden="true">↗</span>
+      Réalisations BTS <Icon name="external" />
     </a>
-  </div>
-  <div class="sidebar-footer">
-    <p>Portfolio · 2025 → 2027</p>
   </div>
 </aside>
 
@@ -131,7 +139,7 @@
     onclick={openMenu}
   >
     <span class="visually-hidden">Ouvrir la navigation</span>
-    <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    <Icon name="menu" />
   </button>
 </header>
 
@@ -143,12 +151,10 @@
   onclose={handleDrawerClose}
 >
   <header class="drawer-header">
-    <div>
-      <p class="eyebrow">Navigation</p>
-      <h2 id="mobile-menu-title">Portfolio</h2>
-    </div>
-    <button class="close-button" type="button" aria-label="Fermer la navigation" onclick={closeMenu}>×</button
-    >
+    <h2 id="mobile-menu-title">Portfolio</h2>
+    <button class="close-button" type="button" aria-label="Fermer la navigation" onclick={closeMenu}>
+      <Icon name="close" />
+    </button>
   </header>
   {@render navigationLinks(true)}
   <a
@@ -157,6 +163,6 @@
     target="_blank"
     rel="external noopener noreferrer"
   >
-    Réalisations BTS <span aria-hidden="true">↗</span>
+    Réalisations BTS <Icon name="external" />
   </a>
 </dialog>

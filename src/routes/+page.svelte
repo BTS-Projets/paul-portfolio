@@ -15,7 +15,7 @@
   const description =
     'Portfolio professionnel de Paul Muller, étudiant en BTS SIO option SLAM : développement web et logiciel, parcours, expérience et tableau de synthèse E5.'
   const image = new URL('portfolio-social.png', profile.website).href
-  const imageAlt = 'Paul Muller, portfolio professionnel en BTS SIO option SLAM'
+  const imageAlt = 'Paul Muller, BTS SIO | option SLAM. Développement web et logiciel. paulmuller.dev'
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
@@ -51,6 +51,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={imageAlt} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={image} />
+  <meta name="twitter:image:alt" content={imageAlt} />
   <link rel="canonical" href={profile.website} />
   <link rel="describedby" href={new URL('llms.txt', profile.website).href} />
   <link rel="alternate" type="text/markdown" href={new URL('index.md', profile.website).href} />
