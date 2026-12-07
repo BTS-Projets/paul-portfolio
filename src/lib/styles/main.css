@@ -37,16 +37,21 @@ body {
 .page-loading {
   position: fixed;
   z-index: 70;
-  inset: 0 auto auto 0;
-  width: min(30vw, 160px);
+  inset: 0 0 auto;
   height: 4px;
   background: var(--blue);
   opacity: 0;
   pointer-events: none;
+  transform: scaleX(0.24);
+  transform-origin: left;
 }
 
 :root[data-page-loading] .page-loading {
-  animation: loading-visible 0s 180ms both;
+  opacity: 1;
+}
+
+:root[data-page-loading='complete'] .page-loading {
+  animation: loading-hide 0s 320ms forwards;
 }
 
 button {
@@ -879,8 +884,8 @@ p {
     scroll-behavior: smooth;
   }
 
-  :root[data-page-loading] .page-loading {
-    animation: loading-enter 400ms var(--ease) 180ms both;
+  :root[data-page-loading='complete'] .page-loading {
+    animation: loading-finish 480ms var(--ease) forwards;
   }
 
   .mobile-drawer[open] {
@@ -892,20 +897,21 @@ p {
   }
 }
 
-@keyframes loading-enter {
-  from {
-    opacity: 0;
-    transform: translateX(-100%);
+@keyframes loading-finish {
+  64% {
+    opacity: 1;
+    transform: scaleX(1);
   }
 
   to {
-    opacity: 1;
+    opacity: 0;
+    transform: scaleX(1);
   }
 }
 
-@keyframes loading-visible {
+@keyframes loading-hide {
   to {
-    opacity: 1;
+    opacity: 0;
   }
 }
 
