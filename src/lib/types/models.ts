@@ -38,9 +38,17 @@ export interface WatchEntry {
   sourceName: string
   sourceUrl: string
   category: string
+  collectedWith: string
   summary: string
   impact?: string
   tags: string[]
+}
+
+export interface WatchTool {
+  name: string
+  url: string
+  advantage: string
+  limitation: string
 }
 
 export interface WatchConfig {
@@ -48,7 +56,7 @@ export interface WatchConfig {
   rationale?: string
   question?: string
   method?: string
-  toolsAndSources: string[]
+  tools: WatchTool[]
   keywords: string[]
   synthesis?: string
 }
