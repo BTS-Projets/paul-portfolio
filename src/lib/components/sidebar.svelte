@@ -1,7 +1,7 @@
 <script lang="ts">
   import { asset } from '$app/paths'
   import Icon from '#lib/components/icon.svelte'
-  import { profile } from '#lib/data/profil.js'
+  import { btsProjectsUrl, profile } from '#lib/data/profil.js'
   import { onMount } from 'svelte'
 
   const navigation = [
@@ -121,7 +121,7 @@
   <div class="sidebar-identity">{@render identity()}</div>
   {@render navigationLinks()}
   <div class="sidebar-projects">
-    <a href="https://bts.paulmuller.dev/" target="_blank" rel="external noopener noreferrer">
+    <a href={btsProjectsUrl} target="_blank" rel="external noopener noreferrer">
       Réalisations BTS <Icon name="external" />
     </a>
   </div>
@@ -158,12 +158,7 @@
     </button>
   </header>
   {@render navigationLinks(true)}
-  <a
-    class="drawer-project-link"
-    href="https://bts.paulmuller.dev/"
-    target="_blank"
-    rel="external noopener noreferrer"
-  >
+  <a class="drawer-project-link" href={btsProjectsUrl} target="_blank" rel="external noopener noreferrer">
     Réalisations BTS <Icon name="external" />
   </a>
 </dialog>

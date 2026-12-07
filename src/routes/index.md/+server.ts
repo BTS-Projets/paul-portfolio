@@ -1,5 +1,5 @@
 import { experiences } from '#lib/data/experiences.js'
-import { profile } from '#lib/data/profil.js'
+import { btsProjectsUrl, profile } from '#lib/data/profil.js'
 
 export const prerender = true
 
@@ -20,7 +20,7 @@ export function GET() {
     '## Liens publics',
     [
       `- [Portfolio officiel](${profile.website})`,
-      '- [Réalisations BTS](https://bts.paulmuller.dev/)',
+      `- [Réalisations BTS](${btsProjectsUrl})`,
       `- [Tableau de synthèse E5](${new URL('documents/tableau-synthese-e5.pdf', profile.website)})`,
       ...profile.socialLinks.map(({ label, url }) => `- [${label}](${url})`),
     ].join('\n'),

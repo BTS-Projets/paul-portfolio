@@ -119,6 +119,58 @@ test('sert les métadonnées et les ressources SEO sans JavaScript', async ({ ba
   await page.close()
 })
 
+test('expose un aperçu Discord statique avec ses liens et sa vignette', async ({
+  baseURL,
+  browser,
+  request,
+}) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false })
+  await page.goto('/')
+
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
+    'content',
+    'Carnet de développement',
+  )
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#075bc3')
+  const script = page.locator('head script[id="discord:component-embed"][type="application/json"]')
+  const payload = (await script.textContent()) ?? ''
+  expect(Buffer.byteLength(payload, 'utf8')).toBeLessThanOrEqual(3000)
+  expect(JSON.parse(payload)).toMatchObject({
+    component: {
+      type: 17,
+      accent_color: 0x075bc3,
+      components: [
+        {
+          type: 9,
+          components: [{ type: 10, content: expect.stringContaining('BTS SIO | option SLAM') }],
+          accessory: { type: 11, media: { url: 'https://paulmuller.dev/discord-mark.png' } },
+        },
+        { type: 14 },
+        {
+          type: 1,
+          components: [
+            { type: 2, style: 5, label: 'Réalisations', url: 'https://bts.paulmuller.dev/' },
+            { type: 2, style: 5, label: 'Compétences', url: 'https://paulmuller.dev/#competences' },
+            { type: 2, style: 5, label: 'Tableau E5', url: 'https://paulmuller.dev/#tableau-synthese' },
+          ],
+        },
+        { type: 10, content: expect.stringContaining('https://paulmuller.dev/#veille') },
+      ],
+    },
+  })
+  await expect(page.locator('#competences')).toHaveCount(1)
+  await expect(page.locator('#tableau-synthese')).toHaveCount(1)
+  await expect(page.locator('#veille')).toHaveCount(1)
+
+  const thumbnail = await request.get('/discord-mark.png')
+  expect(thumbnail.ok()).toBe(true)
+  expect(thumbnail.headers()['content-type']).toContain('image/png')
+  const png = await thumbnail.body()
+  expect(png.readUInt32BE(16)).toBe(192)
+  expect(png.readUInt32BE(20)).toBe(192)
+  await page.close()
+})
+
 test('gère le menu mobile et la navigation critique au clavier', async ({ page }) => {
   const expectNoBrowserErrors = monitorBrowserErrors(page)
   await page.setViewportSize({ width: 390, height: 844 })

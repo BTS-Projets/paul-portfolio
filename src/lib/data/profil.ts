@@ -1,5 +1,8 @@
 import type { Profile } from '../types/models'
 
+export const btsProgram = 'BTS SIO | option SLAM'
+export const btsProjectsUrl = 'https://bts.paulmuller.dev/'
+
 export const profile: Profile = {
   name: 'Paul Muller',
   currentEducation: 'BTS Services Informatiques aux Organisations',
