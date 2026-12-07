@@ -48,7 +48,7 @@ static/
 └── favicon.svg
 ```
 
-Le modèle `Experience` accepte un `detailPath` facultatif au format `/experiences/<slug>`. Une page détaillée pourra ainsi être liée lorsque son contenu public sera disponible, sans modifier la section principale.
+Le modèle `Experience` accepte un `detailPath` facultatif parmi les chemins `/experiences/...` générés par SvelteKit. Créer la page détaillée avant de renseigner son chemin.
 
 ## Maintenir le contenu
 
@@ -75,6 +75,8 @@ La section utilise le viewer PDF natif du navigateur et fournit des liens d’ou
 Le workflow `.github/workflows/deploy-pages.yml` installe les dépendances, exécute le lint, `svelte-check`, le build et les tests E2E, puis publie `build/` avec les actions GitHub Pages officielles.
 
 Le domaine `paulmuller.dev` reste déclaré dans `static/CNAME`. Le site est entièrement prérendu et les chemins d’assets restent compatibles avec GitHub Pages.
+
+La page d’accueil publie ses métadonnées de partage et ses données structurées. `static/llms.txt` indique où trouver les ressources publiques. La version `/index.md` reprend les données du profil et des expériences au moment du build.
 
 ## Confidentialité
 

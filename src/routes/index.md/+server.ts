@@ -1,0 +1,30 @@
+import { experiences } from '#lib/data/experiences.js'
+import { profile } from '#lib/data/profil.js'
+
+export const prerender = true
+
+export function GET() {
+  const markdown = [
+    `# ${profile.name} — Portfolio professionnel`,
+    `${profile.currentEducation} | ${profile.option} | ${profile.period}`,
+    profile.introduction,
+    '## À propos',
+    ...profile.about,
+    '## Expériences',
+    ...experiences.flatMap((experience) => [
+      `### ${experience.title} — ${experience.organization}`,
+      experience.period,
+      experience.summary,
+      experience.focusAreas.map((area) => `- ${area}`).join('\n'),
+    ]),
+    '## Liens publics',
+    [
+      `- [Portfolio officiel](${profile.website})`,
+      '- [Réalisations BTS](https://bts.paulmuller.dev/)',
+      `- [Tableau de synthèse E5](${new URL('documents/tableau-synthese-e5.pdf', profile.website)})`,
+      ...profile.socialLinks.map(({ label, url }) => `- [${label}](${url})`),
+    ].join('\n'),
+  ].join('\n\n')
+
+  return new Response(`${markdown}\n`, { headers: { 'content-type': 'text/markdown; charset=utf-8' } })
+}
