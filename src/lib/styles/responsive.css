@@ -1,0 +1,196 @@
+@media (max-width: 1024px) {
+  :root {
+    --gutter: 32px;
+  }
+
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .site-sidebar {
+    display: none;
+  }
+
+  .page-shell {
+    margin-inline-start: 0;
+  }
+
+  .mobile-header {
+    position: sticky;
+    z-index: 40;
+    top: 0;
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-inline: var(--gutter);
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+  }
+
+  .menu-button,
+  .close-button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .menu-button:hover,
+  .close-button:hover {
+    background: var(--surface-step);
+  }
+
+  .mobile-drawer[open] {
+    position: fixed;
+    inset: 0 auto 0 0;
+    display: block;
+    width: min(360px, calc(100% - 24px));
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 20px;
+    border: 0;
+    border-inline-end: 1px solid var(--rule);
+    color: var(--ink);
+    background: var(--surface);
+    overscroll-behavior: contain;
+  }
+
+  .mobile-drawer::backdrop {
+    background: rgb(23 35 51 / 54%);
+  }
+
+  .drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .drawer-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .mobile-drawer .side-navigation a {
+    min-height: 44px;
+  }
+
+  .hero {
+    padding-block: 64px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 24px;
+    --label-column: 168px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 176px;
+    gap: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.75rem, 11vw, 4rem);
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .content-section {
+    padding-block: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --gutter: 20px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 36px;
+  }
+
+  .hero-lead {
+    margin-top: 16px;
+    font-size: 1.125rem;
+  }
+
+  .hero .action-row {
+    margin-top: 20px;
+  }
+
+  .hero-mark {
+    display: none;
+  }
+
+  .action-row .button,
+  .pdf-actions .button {
+    flex: 1 1 184px;
+  }
+
+  .timeline {
+    --timeline-axis: 5px;
+  }
+
+  .timeline-item {
+    padding-inline-start: 24px;
+  }
+
+  .timeline-item,
+  .skill-group,
+  .experience-details,
+  .watch-method > div,
+  .watch-tool,
+  .watch-timeline > li {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .experience-details {
+    gap: 20px;
+  }
+
+  .experience-card {
+    padding: 20px;
+  }
+
+  .pdf-viewer {
+    height: clamp(360px, 68vh, 640px);
+  }
+
+  .pdf-toolbar {
+    padding: 8px;
+  }
+
+  .pdf-tool-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .pdf-stage {
+    padding: 12px;
+  }
+
+  .footer-shell {
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    padding-block: 16px;
+  }
+}

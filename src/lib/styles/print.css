@@ -1,0 +1,75 @@
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  html {
+    scroll-behavior: auto;
+    scroll-padding-top: 0;
+  }
+
+  body {
+    background: #fff;
+    font-size: 10pt;
+  }
+
+  .site-sidebar,
+  .mobile-header,
+  .mobile-drawer,
+  .page-loading,
+  .skip-link,
+  .hero-mark,
+  .action-row,
+  .pdf-actions,
+  .pdf-toolbar,
+  .pdf-status,
+  .contact-links,
+  .site-footer {
+    display: none !important;
+  }
+
+  .page-shell {
+    margin-inline-start: 0;
+  }
+
+  .section-shell {
+    width: 100%;
+  }
+
+  .hero {
+    display: block;
+    padding-block: 0 12mm;
+  }
+
+  .hero h1 {
+    font-size: 34pt;
+  }
+
+  .content-section {
+    padding-block: 8mm;
+  }
+
+  .timeline-item,
+  .skill-group,
+  .experience-card {
+    break-inside: avoid;
+  }
+
+  .pdf-viewer {
+    height: auto;
+    overflow: visible;
+    border-color: var(--rule);
+    background: #fff;
+  }
+
+  .pdf-stage {
+    overflow: visible;
+    padding: 0;
+  }
+
+  .pdf-page {
+    border: 0;
+    box-shadow: none;
+  }
+}

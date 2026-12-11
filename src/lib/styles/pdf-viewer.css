@@ -1,0 +1,211 @@
+/* Tableau de synthèse et lecteur PDF.js */
+.summary-section-header {
+  margin-bottom: 20px;
+}
+
+.summary-section-header .section-heading {
+  margin-bottom: 20px;
+}
+
+.pdf-viewer {
+  display: flex;
+  flex-direction: column;
+  height: clamp(480px, 76vh, 960px);
+  overflow: hidden;
+  border: 1px solid var(--control-border);
+  border-radius: 12px;
+  background: var(--surface-step);
+}
+
+.pdf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.pdf-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pdf-toolbar-value {
+  min-width: 5ch;
+  color: var(--secondary);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  text-align: center;
+}
+
+.pdf-tool-button {
+  display: inline-flex;
+  min-width: 40px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.pdf-tool-button:hover:not(:disabled) {
+  border-color: var(--control-border);
+  background: var(--surface-step);
+}
+
+.pdf-tool-button[aria-pressed='true'] {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--surface-step);
+}
+
+.pdf-tool-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pdf-viewport {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.pdf-stage {
+  flex: 1;
+  overflow: auto;
+  padding: 20px;
+  outline-offset: -3px;
+}
+
+.pdf-stage-inner {
+  min-width: 0;
+}
+
+.pdf-page {
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+  border: 1px solid var(--rule);
+  background: #fff;
+  box-shadow: 0 2px 12px rgb(23 35 51 / 8%);
+}
+
+.pdf-page canvas {
+  display: block;
+}
+
+.pdf-text-layer {
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: initial;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+}
+
+.pdf-text-layer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  user-select: text;
+}
+
+.pdf-text-layer > :not(.markedContent),
+.pdf-text-layer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  --scale-x: 1;
+  --rotate: 0deg;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.pdf-text-layer .markedContent {
+  display: contents;
+}
+
+.pdf-text-layer span[role='img'] {
+  cursor: default;
+  user-select: none;
+}
+
+.pdf-text-layer ::selection {
+  color: transparent;
+  background: rgb(7 91 195 / 26%);
+}
+
+.pdf-text-layer br::selection {
+  background: transparent;
+}
+
+.pdf-text-layer .endOfContent {
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: 0;
+  display: block;
+  cursor: default;
+  user-select: none;
+}
+
+.pdf-error {
+  max-width: 48ch;
+  margin: 24px auto;
+  padding: 16px 20px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--secondary);
+}
+
+.pdf-viewer object {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--surface-step);
+}
+
+.pdf-viewer object p {
+  padding: 16px;
+}
+
+.pdf-status {
+  position: absolute;
+  z-index: 2;
+  inset: 16px auto auto 16px;
+  max-width: calc(100% - 32px);
+  pointer-events: none;
+}
+
+.pdf-status p {
+  padding: 8px 12px;
+  border-inline-start: 4px solid var(--blue);
+  border-radius: 0 4px 4px 0;
+  background: var(--surface);
+  font-size: 1rem;
+}

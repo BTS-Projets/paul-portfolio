@@ -9,6 +9,7 @@ Les réalisations BTS détaillées sont présentées séparément sur [bts.paulm
 - Svelte 5 et SvelteKit 3 avec runes
 - TypeScript strict et Vite
 - `@sveltejs/adapter-static`
+- PDF.js (`pdfjs-dist`) pour l’aperçu PDF unifié
 - CSS natif
 - Prettier et `svelte-check`
 - GitHub Pages
@@ -71,7 +72,7 @@ Placer le document officiel à l’emplacement exact :
 static/documents/tableau-synthese-e5.pdf
 ```
 
-La section utilise le viewer PDF natif du navigateur et fournit des liens d’ouverture et de téléchargement. Aucun faux document ne doit être ajouté pour remplir cet emplacement.
+La section utilise un lecteur **PDF.js** (`pdfjs-dist`) thématisé, chargé à la demande avec ajustement automatique à la largeur sur tous les appareils, et fournit des liens d’ouverture et de téléchargement (avec repli `<object>` sans JavaScript). Aucun faux document ne doit être ajouté pour remplir cet emplacement.
 
 ## GitHub Pages et domaine
 
