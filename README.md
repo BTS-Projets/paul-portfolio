@@ -10,6 +10,7 @@ Les réalisations BTS détaillées sont présentées séparément sur [bts.paulm
 - TypeScript strict et Vite
 - `@sveltejs/adapter-static`
 - PDF.js (`pdfjs-dist`) pour l’aperçu PDF unifié
+- Bootstrap Icons (imports SVG ciblés)
 - CSS natif
 - Prettier et `svelte-check`
 - GitHub Pages

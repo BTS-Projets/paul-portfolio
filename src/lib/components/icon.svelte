@@ -1,35 +1,36 @@
-<script lang="ts">
+<script module lang="ts">
+  import fitWidth from 'bootstrap-icons/icons/arrows-expand-vertical.svg?raw'
+  import external from 'bootstrap-icons/icons/box-arrow-up-right.svg?raw'
+  import chevronLeft from 'bootstrap-icons/icons/chevron-left.svg?raw'
+  import chevronRight from 'bootstrap-icons/icons/chevron-right.svg?raw'
+  import menu from 'bootstrap-icons/icons/list.svg?raw'
+  import close from 'bootstrap-icons/icons/x-lg.svg?raw'
+  import zoomIn from 'bootstrap-icons/icons/zoom-in.svg?raw'
+  import zoomOut from 'bootstrap-icons/icons/zoom-out.svg?raw'
+
   type IconName =
     'external' | 'menu' | 'close' | 'zoom-in' | 'zoom-out' | 'chevron-left' | 'chevron-right' | 'fit-width'
 
+  function extractSvgBody(svg: string): string {
+    return svg.replace(/^<svg[^>]*>|<\/svg>$/g, '').trim()
+  }
+
+  const icons: Record<IconName, string> = {
+    external: extractSvgBody(external),
+    menu: extractSvgBody(menu),
+    close: extractSvgBody(close),
+    'zoom-in': extractSvgBody(zoomIn),
+    'zoom-out': extractSvgBody(zoomOut),
+    'chevron-left': extractSvgBody(chevronLeft),
+    'chevron-right': extractSvgBody(chevronRight),
+    'fit-width': extractSvgBody(fitWidth),
+  }
+</script>
+
+<script lang="ts">
   let { name }: { name: IconName } = $props()
 </script>
 
-<svg
-  class="icon"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  aria-hidden="true"
->
-  {#if name === 'external'}
-    <path d="M7 17 17 7M7 7h10v10" />
-  {:else if name === 'menu'}
-    <path d="M4 6h16M4 12h16M4 18h16" />
-  {:else if name === 'close'}
-    <path d="m18 6-12 12M6 6l12 12" />
-  {:else if name === 'zoom-in'}
-    <path d="M12 5v14M5 12h14" />
-  {:else if name === 'zoom-out'}
-    <path d="M5 12h14" />
-  {:else if name === 'chevron-left'}
-    <path d="m15 18-6-6 6-6" />
-  {:else if name === 'chevron-right'}
-    <path d="m9 6 6 6-6 6" />
-  {:else}
-    <path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4M8 12h8" />
-  {/if}
+<svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+  {@html icons[name]}
 </svg>
