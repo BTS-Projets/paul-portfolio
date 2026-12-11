@@ -1,0 +1,97 @@
+.button,
+.side-navigation a,
+.menu-button,
+.close-button,
+.pdf-tool-button {
+  transition:
+    color var(--speed) var(--ease),
+    background-color var(--speed) var(--ease),
+    border-color var(--speed) var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :root[data-page-loading='complete'] .page-loading {
+    animation: loading-finish 480ms var(--ease) forwards;
+  }
+
+  .mobile-drawer[open] {
+    animation: drawer-enter 180ms var(--ease);
+  }
+
+  .mobile-drawer[open]::backdrop {
+    animation: fade-in var(--speed) var(--ease);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-scroll-reveal] {
+    --reveal-start-opacity: 0.28;
+    --reveal-offset: 12px;
+  }
+
+  .scroll-reveal-pending:not(:focus-within) {
+    opacity: var(--reveal-start-opacity);
+    transform: translateY(var(--reveal-offset));
+  }
+
+  .content-section:focus-visible .scroll-reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+
+  .scroll-revealing:not(:focus-within) {
+    animation: scroll-reveal 480ms var(--ease);
+  }
+}
+
+@keyframes scroll-reveal {
+  from {
+    opacity: var(--reveal-start-opacity);
+    transform: translateY(var(--reveal-offset));
+  }
+}
+
+@keyframes loading-finish {
+  64% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes loading-hide {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes drawer-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .side-navigation a,
+  .menu-button,
+  .close-button,
+  .pdf-tool-button {
+    transition: none;
+  }
+}

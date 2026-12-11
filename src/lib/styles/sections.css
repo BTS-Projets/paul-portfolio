@@ -1,0 +1,238 @@
+/* Sections de contenu */
+.content-section {
+  padding-block: 64px;
+  border-top: 1px solid var(--rule);
+}
+
+.section-heading {
+  margin-bottom: 28px;
+}
+
+.section-meta,
+.timeline-period,
+.watch-timeline time {
+  color: var(--muted);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.section-meta,
+.section-description {
+  margin-top: 8px;
+}
+
+.section-description,
+.about-copy {
+  max-width: 66ch;
+  color: var(--secondary);
+}
+
+.about-copy p + p {
+  margin-top: 16px;
+}
+
+.timeline,
+.skill-list,
+.watch-tool-list,
+.watch-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-group,
+.watch-tool,
+.watch-timeline > li {
+  display: grid;
+  grid-template-columns: var(--label-column) minmax(0, 1fr);
+  gap: 24px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.skill-group:last-child,
+.watch-tool:last-child,
+.watch-timeline > li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.timeline {
+  --timeline-date-width: 112px;
+  --timeline-axis: calc(var(--timeline-date-width) + 24px);
+  --timeline-marker-position: 12px;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--timeline-date-width) minmax(0, 1fr);
+  gap: 48px;
+  align-items: baseline;
+  padding-block-end: 28px;
+}
+
+.timeline-item:last-child {
+  padding-block-end: 0;
+}
+
+.timeline-item::before,
+.timeline-item::after {
+  position: absolute;
+  inset-block-start: var(--timeline-marker-position);
+  inset-inline-start: var(--timeline-axis);
+  content: '';
+}
+
+.timeline-item:not(:last-child)::before {
+  block-size: 100%;
+  border-inline-start: 1px solid var(--control-border);
+}
+
+.timeline-item::after {
+  width: 10px;
+  height: 10px;
+  margin-block-start: -5px;
+  margin-inline-start: -5px;
+  border-radius: 50%;
+  outline: 3px solid var(--paper);
+  background: var(--blue);
+}
+
+.timeline-details p {
+  margin-top: 4px;
+  color: var(--secondary);
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--secondary);
+}
+
+.skill-list li:not(:last-child)::after {
+  content: '|' / '';
+  margin-inline-start: 8px;
+  color: var(--muted);
+}
+
+.experience-list {
+  display: grid;
+  gap: 20px;
+}
+
+.experience-card {
+  padding: 24px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.experience-header h3 {
+  font-size: 1.75rem;
+}
+
+.experience-organization {
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.experience-context,
+.experience-summary {
+  max-width: 66ch;
+  margin-top: 16px;
+  color: var(--secondary);
+}
+
+.experience-details {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.experience-details h4 {
+  margin-bottom: 8px;
+}
+
+.focus-list {
+  margin: 0;
+  padding-inline-start: 20px;
+  color: var(--secondary);
+}
+
+.focus-list li + li {
+  margin-top: 4px;
+}
+
+.experience-footer {
+  margin-top: 16px;
+}
+
+.watch-topic > * + *,
+.watch-synthesis h3 + p,
+.watch-timeline article > * + * {
+  margin-top: 8px;
+}
+
+.watch-method,
+.watch-tools,
+.watch-entries,
+.watch-synthesis {
+  margin-top: 24px;
+}
+
+.watch-tool-list,
+.watch-timeline {
+  margin-top: 16px;
+}
+
+.watch-tool .text-link {
+  min-height: 0;
+  justify-self: start;
+}
+
+.watch-tool-details > div + div {
+  margin-top: 8px;
+}
+
+.watch-method > div {
+  display: grid;
+  grid-template-columns: var(--label-column) minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.watch-method > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.watch-method dt,
+.watch-tool-details dt {
+  font-weight: 600;
+}
+
+.watch-method dd,
+.watch-tool-details dd,
+.watch-synthesis p,
+.watch-timeline article > p:not(.section-meta),
+.empty-inline {
+  color: var(--secondary);
+}
+
+.watch-timeline h4 {
+  font-size: 1.25rem;
+}
+
+.contact-links a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.contact-goal {
+  margin: 24px 0 8px;
+}
