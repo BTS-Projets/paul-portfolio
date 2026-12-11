@@ -1,4 +1,4 @@
-import type { Experience } from '../types/models'
+import type { Experience } from '#lib/types/models.js'
 
 export const experiences: Experience[] = [
   {
@@ -27,7 +27,5 @@ export const experiences: Experience[] = [
       'Prometheus',
       'Kubernetes',
     ],
-    confidentialityNote:
-      'Cette présentation reste volontairement générale : aucun projet, code, ticket, outil interne ou détail d’infrastructure confidentiel n’est publié.',
   },
 ]

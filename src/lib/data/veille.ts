@@ -1,4 +1,4 @@
-import type { WatchConfig, WatchEntry } from '../types/models'
+import type { WatchConfig, WatchEntry } from '#lib/types/models.js'
 
 export const watchConfig: WatchConfig = {
   topic: 'Les Progrès de l’IA dans la Santé',
@@ -43,7 +43,6 @@ export const watchEntries: WatchEntry[] = [
       'Le National Cancer Institute présente des pistes pour analyser des lames de tissus numérisées, mieux caractériser certaines tumeurs et aider à repérer les essais cliniques adaptés.',
     impact:
       'Le partage de données est particulièrement utile pour étudier des cancers rares. L’entretien présente des usages possibles, dont le bénéfice clinique reste à mesurer.',
-    tags: ['Cancers pédiatriques', 'Anatomopathologie'],
   },
   {
     id: 'masai-depistage-sein',
@@ -57,7 +56,6 @@ export const watchEntries: WatchEntry[] = [
       'Dans cet essai randomisé suédois, la lecture assistée par IA a atteint une sensibilité de 80,5 %, contre 73,8 % avec la double lecture habituelle. La spécificité était de 98,5 % dans les deux groupes.',
     impact:
       'L’IA a aidé les radiologues à repérer davantage de cancers parmi les cas présents, avec une capacité comparable à identifier les examens sans cancer. L’étude évalue la performance du dépistage. Elle ne mesure pas un gain de survie.',
-    tags: ['Mammographie', 'Essai randomisé'],
   },
   {
     id: 'llm-notices-vaccins',
@@ -71,6 +69,5 @@ export const watchEntries: WatchEntry[] = [
       'Les chercheurs ont utilisé un modèle de langage pour extraire les informations sur les événements indésirables figurant dans les notices de 111 vaccins autorisés.',
     impact:
       'L’extraction automatique facilite le tri et la comparaison de notices. L’étude porte sur les textes publiés et ne permet pas de mesurer la fréquence réelle des événements chez les personnes vaccinées.',
-    tags: ['Vaccins', 'Traitement automatique du langage'],
   },
 ]

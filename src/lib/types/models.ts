@@ -12,7 +12,6 @@ export interface Experience {
   focusAreas: string[]
   technologies: string[]
   detailPath?: Extract<Path, `/experiences/${string}`>
-  confidentialityNote?: string
 }
 
 export interface Education {
@@ -23,12 +22,9 @@ export interface Education {
   description?: string
 }
 
-export type SkillUsage = 'Utilisée régulièrement' | 'Utilisée dans un projet' | 'Découverte ou pratiquée'
-
-export interface Skill {
-  name: string
+export interface SkillGroup {
   category: string
-  usage?: SkillUsage
+  items: string[]
 }
 
 export interface WatchEntry {
@@ -41,7 +37,6 @@ export interface WatchEntry {
   collectedWith: string
   summary: string
   impact?: string
-  tags: string[]
 }
 
 export interface WatchTool {
@@ -53,7 +48,6 @@ export interface WatchTool {
 
 export interface WatchConfig {
   topic?: string
-  rationale?: string
   question?: string
   method?: string
   tools: WatchTool[]

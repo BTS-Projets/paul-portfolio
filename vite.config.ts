@@ -11,7 +11,12 @@ export default defineConfig({
         precompress: true,
         strict: true,
       }),
+      compilerOptions: {
+        runes: true,
+      },
+      inlineStyleThreshold: 25600,
       paths: {
+        origin: 'https://paulmuller.dev',
         relative: true,
       },
     }),

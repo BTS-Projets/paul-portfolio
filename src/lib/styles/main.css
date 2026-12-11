@@ -481,7 +481,8 @@ p {
   color: var(--secondary);
 }
 
-.skill-list li span {
+.skill-list li:not(:last-child)::after {
+  content: '|' / '';
   margin-inline-start: 8px;
   color: var(--muted);
 }

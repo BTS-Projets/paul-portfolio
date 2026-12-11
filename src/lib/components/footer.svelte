@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { profile } from '#lib/data/profil.js'
+  import { githubUrl, profile } from '#lib/data/profil.js'
 </script>
 
 <footer class="site-footer">
@@ -10,7 +10,7 @@
     </div>
     <div class="footer-links">
       <a href="#accueil">Retour en haut</a>
-      <a href="https://github.com/NoltoxGit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </div>
 </footer>

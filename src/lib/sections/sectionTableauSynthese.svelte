@@ -2,10 +2,9 @@
   import { asset } from '$app/paths'
   import Icon from '#lib/components/icon.svelte'
   import SectionHeader from '#lib/components/sectionHeader.svelte'
-  import { onMount } from 'svelte'
+  import type { Attachment } from 'svelte/attachments'
 
   const pdfUrl = asset('documents/tableau-synthese-e5.pdf')
-  let viewer: HTMLDivElement
   let preview = $state<'idle' | 'loading' | 'settled'>('idle')
   let showLoading = $state(false)
   let statusTimer: number | undefined
@@ -15,7 +14,7 @@
     preview = 'settled'
   }
 
-  onMount(() => {
+  const observeViewer: Attachment<HTMLDivElement> = (viewer) => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return
@@ -31,7 +30,7 @@
       observer.disconnect()
       window.clearTimeout(statusTimer)
     }
-  })
+  }
 </script>
 
 {#snippet pdfPreview()}
@@ -67,13 +66,13 @@
       <a class="button button-primary" href={pdfUrl} target="_blank" rel="external noopener noreferrer">
         Ouvrir en plein écran <Icon name="external" />
       </a>
-      <a class="button button-secondary" href={pdfUrl} rel="external" download="tableau-synthese-e5.pdf"
-        >Télécharger le PDF</a
-      >
+      <a class="button button-secondary" href={pdfUrl} rel="external" download="tableau-synthese-e5.pdf">
+        Télécharger le PDF
+      </a>
     </div>
   </div>
 
-  <div class="pdf-viewer" bind:this={viewer}>
+  <div class="pdf-viewer" {@attach observeViewer}>
     <div class="pdf-status" role="status">
       {#if preview === 'loading' && showLoading}
         <p>Chargement de l’aperçu PDF</p>

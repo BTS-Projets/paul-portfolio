@@ -1,40 +1,43 @@
-import type { Skill } from '../types/models'
+import type { SkillGroup } from '#lib/types/models.js'
 
-export const skills: Skill[] = [
-  ...[
-    'Java',
-    'JavaScript',
-    'TypeScript',
-    'Python',
-    'PHP',
-    'Symfony',
-    'Laravel',
-    'HTML',
-    'CSS',
-    'Vue',
-    'React',
-    'Svelte',
-  ].map((name) => ({
-    name,
+export const skillGroups: SkillGroup[] = [
+  {
     category: 'Développement',
-  })),
-  ...['SQL', 'MySQL', 'MariaDB', 'SQLite', 'SQLAlchemy'].map((name) => ({
-    name,
+    items: [
+      'Java',
+      'JavaScript',
+      'TypeScript',
+      'Python',
+      'PHP',
+      'Symfony',
+      'Laravel',
+      'HTML',
+      'CSS',
+      'Vue',
+      'React',
+      'Svelte',
+    ],
+  },
+  {
     category: 'Données',
-  })),
-  ...['Git et GitHub', 'GitLab', 'GitHub Actions'].map((name) => ({
-    name,
+    items: ['SQL', 'MySQL', 'MariaDB', 'SQLite', 'SQLAlchemy'],
+  },
+  {
     category: 'Gestion de versions et automatisation',
-  })),
-  ...[
-    'Maven',
-    'Gradle',
-    'PaperMC',
-    'Velocity',
-    'Arduino',
-    'Cloudflare',
-    'IntelliJ IDEA',
-    'WebStorm',
-    'Visual Studio Code',
-  ].map((name) => ({ name, category: 'Écosystèmes et outils' })),
+    items: ['Git et GitHub', 'GitLab', 'GitHub Actions'],
+  },
+  {
+    category: 'Écosystèmes et outils',
+    items: [
+      'Maven',
+      'Gradle',
+      'PaperMC',
+      'Velocity',
+      'Arduino',
+      'Cloudflare',
+      'IntelliJ IDEA',
+      'WebStorm',
+      'Visual Studio Code',
+    ],
+  },
 ]

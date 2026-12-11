@@ -1,4 +1,4 @@
-import type { Education } from '../types/models'
+import type { Education } from '#lib/types/models.js'
 
 export const education: Education[] = [
   {

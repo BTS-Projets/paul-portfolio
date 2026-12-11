@@ -4,10 +4,15 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: cron
-      cronjob: '0 5 * * *'
+      interval: weekly
+      day: monday
+      time: '05:00'
       timezone: Europe/Paris
-    # SvelteKit 2 et typescript-eslint 8 prennent actuellement en charge TypeScript 6 au maximum.
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+    # SvelteKit 3.5 (TS 6 ou 7.1+) et svelte-check 4 ne prennent pas encore en charge TypeScript 7.0.
     ignore:
       - dependency-name: typescript
         update-types:
@@ -16,6 +21,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: cron
-      cronjob: '0 5 * * *'
+      interval: weekly
+      day: monday
+      time: '05:00'
       timezone: Europe/Paris

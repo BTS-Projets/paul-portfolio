@@ -10,22 +10,20 @@ Les réalisations BTS détaillées sont présentées séparément sur [bts.paulm
 - TypeScript strict et Vite
 - `@sveltejs/adapter-static`
 - CSS natif
-- ESLint, Prettier et `svelte-check`
-- Playwright pour les parcours E2E critiques
+- Prettier et `svelte-check`
 - GitHub Pages
 
-La migration SvelteKit 3 requiert Node.js 22.17 ou supérieur (la CI utilise Node 24). La configuration SvelteKit se trouve dans `vite.config.ts` et les imports de modules internes utilisent `#lib`.
+La migration SvelteKit 3 requiert Node.js 22.17 ou supérieur (la CI utilise Node 26). La configuration SvelteKit se trouve dans `vite.config.ts` et les imports de modules internes utilisent `#lib`.
 
 ## Commandes
 
 ```bash
 npm ci
 npm run dev
-npm run lint
+npm run format:check
+npm run format
 npm run check
 npm run build
-npx playwright install chromium
-npm run test:e2e
 ```
 
 Le build statique précompressé est généré dans `build/`.
@@ -39,8 +37,9 @@ src/
 │   ├── data/        Contenu éditorial typé
 │   ├── sections/    Sections de la soutenance
 │   ├── styles/      Design, responsive et impression
-│   └── types/       Modèles TypeScript
-├── routes/          Route statique et layout global
+│   ├── types/       Modèles TypeScript
+│   └── seo.ts       Métadonnées Open Graph, JSON-LD et Discord
+├── routes/          Route statique, flux Markdown et layout global
 └── app.html         Gabarit HTML global
 static/
 ├── documents/       Documents explicitement destinés au public
@@ -76,13 +75,13 @@ La section utilise le viewer PDF natif du navigateur et fournit des liens d’ou
 
 ## GitHub Pages et domaine
 
-Le workflow `.github/workflows/deploy-pages.yml` installe les dépendances, exécute le lint, `svelte-check`, le build et les tests E2E, puis publie `build/` avec les actions GitHub Pages officielles.
+Le workflow `.github/workflows/deploy-pages.yml` installe les dépendances, vérifie le formatage et `svelte-check`, construit le site, puis publie `build/` avec les actions GitHub Pages officielles.
 
 Le domaine `paulmuller.dev` reste déclaré dans `static/CNAME`. Le site est entièrement prérendu et les chemins d’assets restent compatibles avec GitHub Pages.
 
 La page d’accueil publie ses métadonnées de partage et ses données structurées. `static/llms.txt` indique où trouver les ressources publiques. La version `/index.md` reprend les données du profil et des expériences au moment du build.
 
-Discord lit l’aperçu à composants dans le HTML statique de l’accueil. Les balises Open Graph fournissent l’aperçu classique. Après un changement de logo, `node scripts/export-social.mjs` régénère les deux images de partage. L’[Embed Debugger de Discord](https://discord.com/developers/embeds) peut vérifier le rendu en ligne après le déploiement.
+Discord lit l’aperçu à composants dans le HTML statique de l’accueil. Les balises Open Graph fournissent l’aperçu classique. L’[Embed Debugger de Discord](https://discord.com/developers/embeds) peut vérifier le rendu en ligne après le déploiement.
 
 ## Confidentialité
 
