@@ -1,8 +1,9 @@
 {
   "extends": "$app/tsconfig",
-  "include": ["src", "vite.config.ts"],
+  "include": ["src", "scripts", "vite.config.ts"],
   "exclude": ["node_modules", "build"],
   "compilerOptions": {
+    "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true,
     "noUnusedLocals": true,
