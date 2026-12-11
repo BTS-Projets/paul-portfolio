@@ -16,9 +16,6 @@
         {#if watchConfig.question}
           <p>{watchConfig.question}</p>
         {/if}
-        {#if watchConfig.rationale}
-          <p>{watchConfig.rationale}</p>
-        {/if}
       </article>
       {#if watchConfig.method || watchConfig.keywords.length}
         <dl class="watch-method">

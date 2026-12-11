@@ -38,11 +38,8 @@
           <div>
             <h4>Technologies et outils</h4>
             <ul class="skill-list">
-              {#each experience.technologies as technology, index (technology)}
-                <li>
-                  {technology}{#if index < experience.technologies.length - 1}<span aria-hidden="true">|</span
-                    >{/if}
-                </li>
+              {#each experience.technologies as technology (technology)}
+                <li>{technology}</li>
               {/each}
             </ul>
           </div>

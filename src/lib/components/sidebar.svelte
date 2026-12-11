@@ -3,6 +3,7 @@
   import Icon from '#lib/components/icon.svelte'
   import { btsProjectsUrl, profile } from '#lib/data/profil.js'
   import { onMount } from 'svelte'
+  import { MediaQuery } from 'svelte/reactivity'
 
   const navigation = [
     { id: 'accueil', label: 'Accueil', href: '#accueil' },
@@ -21,9 +22,11 @@
 
   let activeSection = $state('accueil')
   let footerVisible = $state(false)
+  let currentSection = $derived(footerVisible ? 'contact' : activeSection)
   let menuOpen = $state(false)
   let drawer: HTMLDialogElement
   let menuButton: HTMLButtonElement
+  const isDesktop = new MediaQuery('(min-width: 1025px)')
 
   function setActiveSection(sectionId: string): void {
     activeSection = sectionId
@@ -37,7 +40,7 @@
   }
 
   function closeMenu(): void {
-    if (drawer.open) drawer.close()
+    if (drawer?.open) drawer.close()
   }
 
   function handleDrawerClose(): void {
@@ -48,6 +51,10 @@
     setActiveSection(sectionId)
     closeMenu()
   }
+
+  $effect(() => {
+    if (isDesktop.current) closeMenu()
+  })
 
   onMount(() => {
     const hash = window.location.hash.slice(1)
@@ -78,42 +85,31 @@
     const footer = document.querySelector('.site-footer')
     if (footer) footerObserver.observe(footer)
 
-    const desktopQuery = window.matchMedia('(min-width: 1025px)')
-    const handleDesktopChange = (): void => {
-      if (desktopQuery.matches) closeMenu()
-    }
-    desktopQuery.addEventListener('change', handleDesktopChange)
-
     return () => {
       observer.disconnect()
       footerObserver.disconnect()
-      desktopQuery.removeEventListener('change', handleDesktopChange)
     }
   })
 </script>
 
 {#snippet identity()}
-  <!-- eslint-disable svelte/no-navigation-without-resolve -- This is an in-page hash, not a routed pathname. -->
   <a class="site-identity" href="#accueil" aria-label="Accueil du portfolio de Paul Muller">
     <img class="identity-mark" src={asset('favicon.svg')} alt="" width="40" height="40" />
     <strong>{profile.name}</strong>
   </a>
-  <!-- eslint-enable svelte/no-navigation-without-resolve -->
 {/snippet}
 
 {#snippet navigationLinks(mobile = false)}
   <nav class="side-navigation" aria-label="Navigation principale">
-    <!-- eslint-disable svelte/no-navigation-without-resolve -- All navigation links target in-page section hashes. -->
     {#each navigation as item (item.id)}
       <a
         href={item.href}
-        aria-current={(footerVisible ? 'contact' : activeSection) === item.id ? 'location' : undefined}
+        aria-current={currentSection === item.id ? 'location' : undefined}
         onclick={() => (mobile ? followMobileLink(item.id) : setActiveSection(item.id))}
       >
         {item.label}
       </a>
     {/each}
-    <!-- eslint-enable svelte/no-navigation-without-resolve -->
   </nav>
 {/snippet}
 

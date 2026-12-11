@@ -2,7 +2,6 @@ import { error, log } from 'node:console'
 import process from 'node:process'
 import { setTimeout as delay } from 'node:timers/promises'
 import { URL } from 'node:url'
-import { XMLParser } from 'fast-xml-parser'
 
 const nciFeed = 'https://www.cancer.gov/publishedcontent/rss/news-events/cancer-currents-blog.rss'
 const europePmc = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search'
@@ -24,19 +23,44 @@ async function request(url, read) {
   }
 }
 
+function decodeXml(text) {
+  const trimmed = text.trim()
+  const cdata = trimmed.match(/^<!\[CDATA\[([\s\S]*?)\]\]>$/)
+  if (cdata) return cdata[1].trim()
+
+  return trimmed
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number.parseInt(dec, 10)))
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, '&')
+}
+
+function parseRssItems(xml) {
+  if (!/<channel\b/i.test(xml)) throw new Error('Canal RSS introuvable')
+
+  const readTag = (block, tag) => {
+    const match = block.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'i'))
+    return match ? decodeXml(match[1]) : undefined
+  }
+
+  return Array.from(xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi), ([, block]) => ({
+    title: readTag(block, 'title'),
+    link: readTag(block, 'link'),
+    pubDate: readTag(block, 'pubDate'),
+    description: readTag(block, 'description') ?? '',
+  }))
+}
+
 async function fetchNci() {
   const xml = await request(nciFeed, (response) => response.text())
-  const parser = new XMLParser({
-    processEntities: false,
-    isArray: (_name, path) => path === 'rss.channel.item',
-  })
-  const channel = parser.parse(xml).rss?.channel
-  if (!channel) throw new Error('Canal RSS introuvable')
 
-  return (channel.item ?? [])
-    .filter(({ title, description }) => rssAiTerms.test(`${title} ${description}`))
+  return parseRssItems(xml)
+    .filter(({ title, description }) => rssAiTerms.test(`${title ?? ''} ${description}`))
     .flatMap(({ title, link, pubDate }) => {
-      if (typeof title !== 'string' || typeof link !== 'string') return []
+      if (!title || !link || !pubDate) return []
       const url = URL.parse(link, nciFeed)
       const date = new Date(pubDate)
       if (url?.origin !== 'https://www.cancer.gov' || !Number.isFinite(date.getTime())) return []
