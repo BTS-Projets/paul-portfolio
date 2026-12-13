@@ -16,8 +16,8 @@
   <div class="summary-section-header">
     <SectionHeader
       id="summary-title"
-      meta="Épreuve E5 | U5"
-      title="Tableau de synthèse"
+      meta="Épreuve E5 | Réalisations professionnelles"
+      title="Tableau de synthèse des réalisations professionnelles "
       description="Le document officiel réunit les réalisations professionnelles et les compétences mobilisées pendant la formation."
     />
     <div class="pdf-actions">
