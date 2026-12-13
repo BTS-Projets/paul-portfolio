@@ -1,6 +1,6 @@
 <script lang="ts">
   import Icon from '#lib/components/icon.svelte'
-  import { githubUrl, profile } from '#lib/data/profil.js'
+  import { githubUrlRepo, profile } from '#lib/data/profil.js'
 </script>
 
 <footer class="site-footer">
@@ -13,8 +13,8 @@
       <a href="#accueil">
         <Icon name="arrow-up" /> Retour en haut
       </a>
-      <a href={githubUrl} target="_blank" rel="noopener noreferrer">
-        <Icon name="github" /> GitHub
+      <a href={githubUrlRepo} target="_blank" rel="noopener noreferrer">
+        <Icon name="github" /> Dépôt GitHub
       </a>
     </div>
   </div>
