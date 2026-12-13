@@ -3,6 +3,7 @@ import type { Profile } from '#lib/types/models.js'
 export const btsProgram = 'BTS SIO | option SLAM'
 export const btsProjectsUrl = 'https://bts.paulmuller.dev/'
 export const githubUrl = 'https://github.com/NoltoxGit'
+export const githubUrlRepo = 'https://github.com/BTS-Projets/paul-portfolio'
 
 export const profile: Profile = {
   name: 'Paul Muller',
@@ -19,7 +20,8 @@ export const profile: Profile = {
   email: 'pro.paulmuller@gmail.com',
   website: 'https://paulmuller.dev/',
   socialLinks: [
-    { label: 'GitHub', url: githubUrl, icon: 'github' },
+    { label: 'Profil GitHub', url: githubUrl, icon: 'github' },
+    { label: 'Dépôt GitHub du portfolio', url: githubUrlRepo, icon: 'github' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/paul-muller-213349326/', icon: 'linkedin' },
     { label: 'Organisation BTS-Projets', url: 'https://github.com/BTS-Projets', icon: 'github' },
   ],
