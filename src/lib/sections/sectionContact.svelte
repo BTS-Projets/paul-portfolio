@@ -8,10 +8,16 @@
   <SectionHeader id="contact-title" title="Contact" />
   <div class="contact-links" data-scroll-reveal>
     {#if profile.email}
-      <a class="button button-primary" href={`mailto:${profile.email}`} rel="external">{profile.email}</a>
+      <a class="button button-primary" href={`mailto:${profile.email}`} rel="external">
+        <Icon name="mail" />
+        {profile.email}
+      </a>
     {/if}
     {#each profile.socialLinks as link (link.url)}
       <a class="button button-secondary" href={link.url} target="_blank" rel="external noopener noreferrer">
+        {#if link.icon}
+          <Icon name={link.icon} />
+        {/if}
         {link.label}
         <Icon name="external" />
       </a>

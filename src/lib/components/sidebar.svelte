@@ -6,18 +6,19 @@
   import { MediaQuery } from 'svelte/reactivity'
 
   const navigation = [
-    { id: 'accueil', label: 'Accueil', href: '#accueil' },
-    { id: 'a-propos', label: 'À propos', href: '#a-propos' },
-    { id: 'parcours', label: 'Parcours', href: '#parcours' },
-    { id: 'competences', label: 'Compétences', href: '#competences' },
-    { id: 'experience', label: 'Expériences', href: '#experience' },
-    { id: 'veille', label: 'Veille technologique', href: '#veille' },
+    { id: 'accueil', label: 'Accueil', href: '#accueil', icon: 'home' },
+    { id: 'a-propos', label: 'À propos', href: '#a-propos', icon: 'person' },
+    { id: 'parcours', label: 'Parcours', href: '#parcours', icon: 'education' },
+    { id: 'competences', label: 'Compétences', href: '#competences', icon: 'code' },
+    { id: 'experience', label: 'Expériences', href: '#experience', icon: 'briefcase' },
+    { id: 'veille', label: 'Veille technologique', href: '#veille', icon: 'watch' },
     {
       id: 'tableau-synthese',
       label: 'Tableau de synthèse',
       href: '#tableau-synthese',
+      icon: 'pdf',
     },
-    { id: 'contact', label: 'Contact', href: '#contact' },
+    { id: 'contact', label: 'Contact', href: '#contact', icon: 'mail' },
   ] as const
 
   let activeSection = $state('accueil')
@@ -107,6 +108,7 @@
         aria-current={currentSection === item.id ? 'location' : undefined}
         onclick={() => (mobile ? followMobileLink(item.id) : setActiveSection(item.id))}
       >
+        <Icon name={item.icon} />
         {item.label}
       </a>
     {/each}

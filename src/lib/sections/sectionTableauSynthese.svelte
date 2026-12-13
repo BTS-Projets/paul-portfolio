@@ -25,7 +25,7 @@
         Ouvrir en plein écran <Icon name="external" />
       </a>
       <a class="button button-secondary" href={pdfUrl} rel="external" download="tableau-synthese-e5.pdf">
-        Télécharger le PDF
+        <Icon name="pdf" /> Télécharger le PDF
       </a>
     </div>
   </div>
