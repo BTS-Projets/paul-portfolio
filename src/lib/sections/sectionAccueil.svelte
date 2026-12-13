@@ -19,7 +19,9 @@
       >
         Réalisations BTS <Icon name="external" />
       </a>
-      <a class="button button-secondary" href="#tableau-synthese">Tableau de synthèse</a>
+      <a class="button button-secondary" href="#tableau-synthese">
+        <Icon name="pdf" /> Tableau de synthèse
+      </a>
     </div>
   </div>
 

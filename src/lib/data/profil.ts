@@ -19,9 +19,9 @@ export const profile: Profile = {
   email: 'pro.paulmuller@gmail.com',
   website: 'https://paulmuller.dev/',
   socialLinks: [
-    { label: 'GitHub', url: githubUrl },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/paul-muller-213349326/' },
-    { label: 'Organisation BTS-Projets', url: 'https://github.com/BTS-Projets' },
+    { label: 'GitHub', url: githubUrl, icon: 'github' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/paul-muller-213349326/', icon: 'linkedin' },
+    { label: 'Organisation BTS-Projets', url: 'https://github.com/BTS-Projets', icon: 'github' },
   ],
   // TODO: renseigner le projet professionnel après le BTS lorsqu'il sera défini.
 }
