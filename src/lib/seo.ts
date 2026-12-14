@@ -72,6 +72,51 @@ function serializeScriptData(data: object): string {
   return JSON.stringify(data).replaceAll('<', '\\u003c')
 }
 
+function createDiscordEmbedScript(embed: object): string {
+  return `<script id="discord:component-embed" type="application/json">${serializeScriptData(embed)}</${'script'}>`
+}
+
+const galleryTitle = `Galerie du stage | ${profile.name}`
+const galleryDescription =
+  'Photos du stage de première année de Paul Muller chez BP2I (groupe BNP Paribas) : outils utilisés et présentations de l’équipe Cloud Support.'
+const galleryUrl = new URL('experiences/stage-bp2i/galerie', profile.website).href
+
+const galleryDiscordEmbed = {
+  component: {
+    type: 17,
+    accent_color: Number.parseInt(accentColor.slice(1), 16),
+    components: [
+      {
+        type: 9,
+        components: [
+          {
+            type: 10,
+            content: `# [Galerie du stage](${galleryUrl})\n**Stage de première année | BP2I, Montreuil**\nPhotos prises pendant le stage : outils utilisés et présentations de l’équipe.`,
+          },
+        ],
+        accessory: {
+          type: 11,
+          media: { url: new URL('discord-mark.png', profile.website).href },
+          description: 'Logo du portfolio de Paul Muller <PM/> | Étudiant en BTS SIO option SLAM',
+        },
+      },
+      { type: 14, spacing: 1 },
+      {
+        type: 1,
+        components: [
+          { type: 2, style: 5, label: 'Portfolio', url: profile.website },
+          { type: 2, style: 5, label: 'Expériences', url: new URL('#experience', profile.website).href },
+          { type: 2, style: 5, label: 'Réalisations', url: btsProjectsUrl },
+        ],
+      },
+      {
+        type: 10,
+        content: `-# Expérience | [Stage de première année chez BP2I](${new URL('#experience', profile.website)})`,
+      },
+    ],
+  },
+}
+
 export const seo = {
   title,
   description,
@@ -82,5 +127,12 @@ export const seo = {
   llmsUrl: new URL('llms.txt', profile.website).href,
   markdownUrl: new URL('index.md', profile.website).href,
   jsonLd: `<script type="application/ld+json">${serializeScriptData(structuredData)}</${'script'}>`,
-  discordEmbedScript: `<script id="discord:component-embed" type="application/json">${serializeScriptData(discordEmbed)}</${'script'}>`,
+  discordEmbedScript: createDiscordEmbedScript(discordEmbed),
+}
+
+export const gallerySeo = {
+  title: galleryTitle,
+  description: galleryDescription,
+  url: galleryUrl,
+  discordEmbedScript: createDiscordEmbedScript(galleryDiscordEmbed),
 }

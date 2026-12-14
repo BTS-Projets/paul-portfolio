@@ -6,31 +6,32 @@
   import Sidebar from '#lib/components/sidebar.svelte'
   import { experiences } from '#lib/data/experiences.js'
   import { stageGallery } from '#lib/data/galerieStage.js'
-  import { profile } from '#lib/data/profil.js'
   import { observeScrollReveal } from '#lib/scrollReveal.js'
-  import { seo } from '#lib/seo.js'
+  import { gallerySeo, seo } from '#lib/seo.js'
 
   const stage = experiences.find(({ id }) => id === 'stage-bp2i-2026')
-  const title = `Galerie du stage | ${profile.name}`
-  const description = `Photos du stage de première année de ${profile.name} chez BP2I (groupe BNP Paribas) : outils et présentations de l’équipe Cloud Support.`
-  const pageUrl = new URL('experiences/stage-bp2i/galerie', profile.website).href
 </script>
 
 <svelte:head>
-  <title>{title}</title>
-  <meta name="description" content={description} />
+  <title>{gallerySeo.title}</title>
+  <meta name="description" content={gallerySeo.description} />
   <meta name="theme-color" content={seo.accentColor} />
   <meta property="og:site_name" content="Carnet de développement" />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
+  <meta property="og:title" content={gallerySeo.title} />
+  <meta property="og:description" content={gallerySeo.description} />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
-  <meta property="og:url" content={pageUrl} />
+  <meta property="og:url" content={gallerySeo.url} />
   <meta property="og:image" content={seo.image} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={seo.imageAlt} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content={seo.image} />
-  <link rel="canonical" href={pageUrl} />
+  <meta name="twitter:image:alt" content={seo.imageAlt} />
+  <link rel="canonical" href={gallerySeo.url} />
+  {@html gallerySeo.discordEmbedScript}
 </svelte:head>
 
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>
