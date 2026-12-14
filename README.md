@@ -46,7 +46,7 @@ src/
 static/
 ├── documents/       Documents explicitement destinés au public
 ├── images/
-│   └── stage-bp2i/  Photos et vidéo du stage (originaux) et apercus/ (WebP)
+│   └── stage-bp2i/  Photos du stage (originaux) et apercus/ (WebP)
 ├── CNAME            Domaine GitHub Pages
 └── favicon.svg
 ```
@@ -71,7 +71,7 @@ La page `/experiences/stage-bp2i/galerie` affiche les médias déclarés dans `s
    magick photo.jpg -strip -resize 2400x -quality 82 apercus/photo-large.webp
    ```
 
-3. Ajouter l’entrée correspondante (titre, description, date, chemins et dimensions) dans `galerieStage.ts`. Les chemins sont vérifiés par `npm run check`.
+3. Ajouter l’entrée correspondante (titre, description, chemins et dimensions) dans `galerieStage.ts`. Les chemins sont vérifiés par `npm run check`.
 
 ### Collecter et sélectionner les articles de veille
 

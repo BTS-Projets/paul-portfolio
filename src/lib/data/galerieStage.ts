@@ -4,7 +4,6 @@ import type { GalleryMedia } from '#lib/types/models.js'
 export const stageGallery: GalleryMedia[] = [
   {
     id: 'prompt-assistant-ia',
-    kind: 'photo',
     title: 'Prompt d’un assistant IA de support',
     description:
       'Code Python définissant le prompt d’un assistant IA chargé de proposer une procédure de résolution d’incident à partir de tickets similaires.',
@@ -17,7 +16,6 @@ export const stageGallery: GalleryMedia[] = [
   },
   {
     id: 'processus-suivi',
-    kind: 'photo',
     title: 'Processus de suivi des incidents',
     description:
       'Schéma du processus de suivi des sujets entre le support N2, le Problem Management et Cloud Operations.',
@@ -30,7 +28,6 @@ export const stageGallery: GalleryMedia[] = [
   },
   {
     id: 'missions-cloud-support',
-    kind: 'photo',
     title: 'Missions de l’équipe Cloud Support',
     description:
       'Diapositive présentant les missions de Cloud Operations : suivi du backlog, analyse et dispatch des tickets, gestion des requêtes.',
@@ -43,7 +40,6 @@ export const stageGallery: GalleryMedia[] = [
   },
   {
     id: 'dashboard-cloud-support',
-    kind: 'photo',
     title: 'Tableau de bord Cloud Support',
     description:
       'Tableau de bord de suivi des incidents Cloud Support, avec des indicateurs chiffrés et la répartition des tickets.',
@@ -56,7 +52,6 @@ export const stageGallery: GalleryMedia[] = [
   },
   {
     id: 'definition-sla',
-    kind: 'photo',
     title: 'Définition des SLA',
     description:
       'Tableau des délais de résolution cibles (SLA) selon la priorité de l’incident, de critique à très basse.',
@@ -69,7 +64,6 @@ export const stageGallery: GalleryMedia[] = [
   },
   {
     id: 'planning-semaine',
-    kind: 'photo',
     title: 'Planning d’une semaine de présentations',
     description:
       'Planning de la semaine du 27 au 31 juillet : présentations du Cloud Support, du SRE, du Problem Management et de l’automatisation.',

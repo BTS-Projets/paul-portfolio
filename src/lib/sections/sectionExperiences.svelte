@@ -46,7 +46,7 @@
         </div>
         {#if experience.galleryPath}
           <p class="experience-gallery">
-            Les photos et la vidéo prises pendant ce stage sont réunies dans la
+            Les photos prises pendant ce stage sont réunies dans la
             <a href={resolve<Path>(experience.galleryPath)}>galerie du stage</a>.
           </p>
         {/if}

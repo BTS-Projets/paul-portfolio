@@ -12,7 +12,7 @@
 
   const stage = experiences.find(({ id }) => id === 'stage-bp2i-2026')
   const title = `Galerie du stage | ${profile.name}`
-  const description = `Photos et vidéo du stage de première année de ${profile.name} chez BP2I (groupe BNP Paribas) : poste de travail, outils et présentations de l’équipe Cloud Support.`
+  const description = `Photos du stage de première année de ${profile.name} chez BP2I (groupe BNP Paribas) : outils et présentations de l’équipe Cloud Support.`
   const pageUrl = new URL('experiences/stage-bp2i/galerie', profile.website).href
 </script>
 
@@ -49,8 +49,8 @@
           </p>
         {/if}
         <p class="section-description">
-          Quelques photos et une vidéo prises pendant mon stage de première année : le poste de travail, les
-          outils utilisés et les présentations des équipes. Sélectionner un élément pour l’agrandir.
+          Quelques photos prises pendant mon stage de première année : les outils utilisés et les
+          présentations des équipes. Sélectionner un élément pour l’agrandir.
         </p>
       </header>
       <MediaGallery items={stageGallery} />

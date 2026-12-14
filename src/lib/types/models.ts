@@ -17,10 +17,8 @@ export interface Experience {
 
 export interface GalleryMedia {
   id: string
-  kind: 'photo' | 'video'
   title: string
   description: string
-  date: string
   src: AssetPath
   preview: AssetPath
   large: AssetPath

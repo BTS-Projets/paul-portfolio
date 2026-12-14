@@ -6,17 +6,12 @@
   let { items }: { items: GalleryMedia[] } = $props()
 
   const previewWidth = 800
-  const dateFormat = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 
   let dialog: HTMLDialogElement
   let closeButton = $state<HTMLButtonElement>()
   let open = $state(false)
   let currentIndex = $state(0)
   const current = $derived(items[currentIndex])
-
-  function formatDate(date: string): string {
-    return dateFormat.format(new Date(`${date}T12:00:00`))
-  }
 
   function previewHeight(item: GalleryMedia): number {
     return Math.round((previewWidth * item.height) / item.width)
@@ -78,16 +73,12 @@
             loading="lazy"
             decoding="async"
           />
-          {#if item.kind === 'video'}
-            <span class="gallery-badge"><Icon name="play" /> Vidéo</span>
-          {/if}
           <span class="visually-hidden">
-            {item.kind === 'video' ? 'Lire la vidéo' : 'Agrandir la photo'} : {item.title}
+            Agrandir la photo : {item.title}
           </span>
         </button>
         <figcaption>
           <strong>{item.title}</strong>
-          <time class="section-meta" datetime={item.date}>{formatDate(item.date)}</time>
         </figcaption>
       </figure>
     </li>
@@ -106,11 +97,11 @@
   {#if current}
     <div class="lightbox-toolbar">
       <div class="lightbox-toolbar-group">
-        <button class="lightbox-control" type="button" aria-label="Média précédent" onclick={previous}>
+        <button class="lightbox-control" type="button" aria-label="Photo précédente" onclick={previous}>
           <Icon name="chevron-left" />
         </button>
         <span class="lightbox-counter">{currentIndex + 1} / {items.length}</span>
-        <button class="lightbox-control" type="button" aria-label="Média suivant" onclick={next}>
+        <button class="lightbox-control" type="button" aria-label="Photo suivante" onclick={next}>
           <Icon name="chevron-right" />
         </button>
       </div>
@@ -134,40 +125,23 @@
     <div class="lightbox-stage">
       {#if open}
         {#key current.id}
-          {#if current.kind === 'video'}
-            <!-- svelte-ignore a11y_media_has_caption -- Five-second clip of the office, described by the caption below. -->
-            <video
-              class="lightbox-media"
-              src={asset(current.src)}
-              poster={asset(current.large)}
-              width={current.width}
-              height={current.height}
-              controls
-              autoplay
-              playsinline
-              aria-describedby="lightbox-description"
-            ></video>
-          {:else}
-            <img
-              class="lightbox-media"
-              src={asset(current.large)}
-              srcset={srcset(current)}
-              sizes="(max-width: 1328px) calc(100vw - 48px), 1280px"
-              alt={current.title}
-              width={current.width}
-              height={current.height}
-              aria-describedby="lightbox-description"
-            />
-          {/if}
+          <img
+            class="lightbox-media"
+            src={asset(current.large)}
+            srcset={srcset(current)}
+            sizes="(max-width: 1328px) calc(100vw - 48px), 1280px"
+            alt={current.title}
+            width={current.width}
+            height={current.height}
+            aria-describedby="lightbox-description"
+          />
         {/key}
       {/if}
     </div>
 
     <div class="lightbox-caption">
       <h2 id="lightbox-title">{current.title}</h2>
-      <p id="lightbox-description">
-        <time datetime={current.date}>{formatDate(current.date)}</time> | {current.description}
-      </p>
+      <p id="lightbox-description">{current.description}</p>
     </div>
   {/if}
 </dialog>

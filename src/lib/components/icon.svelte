@@ -15,7 +15,6 @@
   import education from 'bootstrap-icons/icons/mortarboard.svg?raw'
   import watch from 'bootstrap-icons/icons/newspaper.svg?raw'
   import person from 'bootstrap-icons/icons/person.svg?raw'
-  import play from 'bootstrap-icons/icons/play-fill.svg?raw'
   import close from 'bootstrap-icons/icons/x-lg.svg?raw'
   import zoomIn from 'bootstrap-icons/icons/zoom-in.svg?raw'
   import zoomOut from 'bootstrap-icons/icons/zoom-out.svg?raw'
@@ -40,7 +39,6 @@
     | 'code'
     | 'briefcase'
     | 'watch'
-    | 'play'
 
   function extractSvgBody(svg: string): string {
     return svg.replace(/^<svg[^>]*>|<\/svg>$/g, '').trim()
@@ -66,7 +64,6 @@
     code: extractSvgBody(code),
     briefcase: extractSvgBody(briefcase),
     watch: extractSvgBody(watch),
-    play: extractSvgBody(play),
   }
 </script>
 
