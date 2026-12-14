@@ -51,7 +51,7 @@
         {/if}
         <p class="section-description">
           Quelques photos prises pendant mon stage de première année : les outils utilisés et les
-          présentations des équipes. Sélectionner un élément pour l’agrandir.
+          présentations des équipes.
         </p>
       </header>
       <MediaGallery items={stageGallery} />
