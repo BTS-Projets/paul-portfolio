@@ -44,6 +44,12 @@
             </ul>
           </div>
         </div>
+        {#if experience.galleryPath}
+          <p class="experience-gallery">
+            Les photos et la vidéo prises pendant ce stage sont réunies dans la
+            <a href={resolve<Path>(experience.galleryPath)}>galerie du stage</a>.
+          </p>
+        {/if}
         {#if experience.detailPath}
           <footer class="experience-footer">
             <a class="text-link" href={resolve<Path>(experience.detailPath)}>Voir l’expérience</a>

@@ -2,7 +2,9 @@
 .side-navigation a,
 .menu-button,
 .close-button,
-.pdf-tool-button {
+.pdf-tool-button,
+.lightbox-control,
+.gallery-item {
   transition:
     color var(--speed) var(--ease),
     background-color var(--speed) var(--ease),
@@ -22,7 +24,9 @@
     animation: drawer-enter 180ms var(--ease);
   }
 
-  .mobile-drawer[open]::backdrop {
+  .mobile-drawer[open]::backdrop,
+  .lightbox[open],
+  .lightbox[open]::backdrop {
     animation: fade-in var(--speed) var(--ease);
   }
 }
@@ -91,7 +95,9 @@
   .side-navigation a,
   .menu-button,
   .close-button,
-  .pdf-tool-button {
+  .pdf-tool-button,
+  .lightbox-control,
+  .gallery-item {
     transition: none;
   }
 }

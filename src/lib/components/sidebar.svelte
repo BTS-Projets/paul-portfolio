@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { asset } from '$app/paths'
+  import { asset, resolve } from '$app/paths'
   import Icon from '#lib/components/icon.svelte'
   import { btsProjectsUrl, profile } from '#lib/data/profil.js'
   import { onMount } from 'svelte'
@@ -21,9 +21,20 @@
     { id: 'contact', label: 'Contact', href: '#contact', icon: 'mail' },
   ] as const
 
+  type SectionId = (typeof navigation)[number]['id']
+
+  // On a secondary page, links lead back to the home page sections and the given section stays active.
+  let { section }: { section?: SectionId } = $props()
+
+  const homeHref = resolve('/')
   let activeSection = $state('accueil')
   let footerVisible = $state(false)
-  let currentSection = $derived(footerVisible ? 'contact' : activeSection)
+  let currentSection = $derived(section ?? (footerVisible ? 'contact' : activeSection))
+
+  function sectionHref(hash: string): string {
+    return section ? `${homeHref}${hash}` : hash
+  }
+
   let menuOpen = $state(false)
   let drawer: HTMLDialogElement
   let menuButton: HTMLButtonElement
@@ -58,6 +69,8 @@
   })
 
   onMount(() => {
+    if (section) return
+
     const hash = window.location.hash.slice(1)
     if (navigation.some((item) => item.id === hash)) activeSection = hash
 
@@ -94,7 +107,7 @@
 </script>
 
 {#snippet identity()}
-  <a class="site-identity" href="#accueil" aria-label="Accueil du portfolio de Paul Muller">
+  <a class="site-identity" href={sectionHref('#accueil')} aria-label="Accueil du portfolio de Paul Muller">
     <img class="identity-mark" src={asset('favicon.svg')} alt="" width="40" height="40" />
     <strong>{profile.name}</strong>
   </a>
@@ -104,7 +117,7 @@
   <nav class="side-navigation" aria-label="Navigation principale">
     {#each navigation as item (item.id)}
       <a
-        href={item.href}
+        href={sectionHref(item.href)}
         aria-current={currentSection === item.id ? 'location' : undefined}
         onclick={() => (mobile ? followMobileLink(item.id) : setActiveSection(item.id))}
       >

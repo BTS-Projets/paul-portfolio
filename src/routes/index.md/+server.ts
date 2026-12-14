@@ -16,6 +16,9 @@ export function GET() {
       experience.period,
       experience.summary,
       experience.focusAreas.map((area) => `- ${area}`).join('\n'),
+      ...(experience.galleryPath
+        ? [`[Galerie du stage](${new URL(experience.galleryPath, profile.website)})`]
+        : []),
     ]),
     '## Liens publics',
     [
