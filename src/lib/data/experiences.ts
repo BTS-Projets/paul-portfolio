@@ -27,5 +27,6 @@ export const experiences: Experience[] = [
       'Prometheus',
       'Kubernetes',
     ],
+    galleryPath: 'experiences/stage-bp2i/galerie',
   },
 ]

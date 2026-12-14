@@ -45,17 +45,33 @@ src/
 └── app.html         Gabarit HTML global
 static/
 ├── documents/       Documents explicitement destinés au public
+├── images/
+│   └── stage-bp2i/  Photos et vidéo du stage (originaux) et apercus/ (WebP)
 ├── CNAME            Domaine GitHub Pages
 └── favicon.svg
 ```
 
-Le modèle `Experience` accepte un `detailPath` facultatif parmi les chemins `/experiences/...` générés par SvelteKit. Créer la page détaillée avant de renseigner son chemin.
+Le modèle `Experience` accepte un `detailPath` et un `galleryPath` facultatifs parmi les chemins `experiences/...` générés par SvelteKit. Créer la page détaillée ou la galerie avant de renseigner son chemin.
 
 ## Maintenir le contenu
 
 ### Ajouter une expérience
 
 Ajouter un objet conforme à `Experience` dans `src/lib/data/experiences.ts`. La page d’accueil reste synthétique : contexte, résumé, domaines et technologies. Renseigner `detailPath` uniquement lorsqu’une route détaillée existe réellement.
+
+### Ajouter un média à la galerie du stage
+
+La page `/experiences/stage-bp2i/galerie` affiche les médias déclarés dans `src/lib/data/galerieStage.ts`. Pour ajouter une photo :
+
+1. Placer l’original dans `static/images/stage-bp2i/` après avoir retiré ses métadonnées de localisation (GPS).
+2. Générer ses aperçus WebP dans `static/images/stage-bp2i/apercus/`, par exemple avec ImageMagick :
+
+   ```bash
+   magick photo.jpg -strip -resize 800x -quality 80 apercus/photo-800.webp
+   magick photo.jpg -strip -resize 2400x -quality 82 apercus/photo-large.webp
+   ```
+
+3. Ajouter l’entrée correspondante (titre, description, date, chemins et dimensions) dans `galerieStage.ts`. Les chemins sont vérifiés par `npm run check`.
 
 ### Collecter et sélectionner les articles de veille
 

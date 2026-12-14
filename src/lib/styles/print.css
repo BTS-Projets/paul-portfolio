@@ -25,6 +25,8 @@
   .pdf-toolbar,
   .pdf-status,
   .contact-links,
+  .back-link,
+  .lightbox,
   .site-footer {
     display: none !important;
   }
@@ -52,7 +54,8 @@
 
   .timeline-item,
   .skill-group,
-  .experience-card {
+  .experience-card,
+  .gallery-item {
     break-inside: avoid;
   }
 

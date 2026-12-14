@@ -10,4 +10,5 @@
 ## Réalisations et documents
 
 - [Réalisations BTS](https://bts.paulmuller.dev/): site distinct dédié aux projets de formation.
+- [Galerie du stage BP2I](https://paulmuller.dev/experiences/stage-bp2i/galerie): photos et vidéo du stage de première année.
 - [Tableau de synthèse E5](https://paulmuller.dev/documents/tableau-synthese-e5.pdf): document officiel au format PDF.

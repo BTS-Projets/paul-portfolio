@@ -1,4 +1,4 @@
-import type { Path } from '$app/types'
+import type { AssetPath, Path } from '$app/types'
 
 export interface Experience {
   id: string
@@ -11,7 +11,22 @@ export interface Experience {
   summary: string
   focusAreas: string[]
   technologies: string[]
-  detailPath?: Extract<Path, `/experiences/${string}`>
+  detailPath?: Extract<Path, `experiences/${string}`>
+  galleryPath?: Extract<Path, `experiences/${string}`>
+}
+
+export interface GalleryMedia {
+  id: string
+  kind: 'photo' | 'video'
+  title: string
+  description: string
+  date: string
+  src: AssetPath
+  preview: AssetPath
+  large: AssetPath
+  largeWidth: number
+  width: number
+  height: number
 }
 
 export interface Education {
