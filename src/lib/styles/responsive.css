@@ -106,7 +106,8 @@
     font-size: clamp(2.75rem, 11vw, 4rem);
   }
 
-  h2 {
+  h2,
+  .subpage-section h1 {
     font-size: 2rem;
   }
 
@@ -185,6 +186,26 @@
 
   .pdf-stage {
     padding: 12px;
+  }
+
+  .lightbox[open] {
+    width: calc(100% - 16px);
+    height: calc(100dvh - 16px);
+  }
+
+  .lightbox-control {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .lightbox-control-label {
+    display: none;
+  }
+
+  .lightbox-media {
+    inset: 8px;
+    max-width: calc(100% - 16px);
+    max-height: calc(100% - 16px);
   }
 
   .footer-shell {
